@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>器灵 · 你适合学什么乐器</title>
+<title>乐灵 · 你适合学什么乐器</title>
 <meta name="description" content="30 道情境题，从 10 个维度为你的性格匹配 24 件乐器中的一件。中西乐器各半，附试听片段与入门指引。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231B2A41'/%3E%3Cpath d='M40 70C40 60 44 54 52 50C60 46 64 40 64 32' stroke='%23F6F1E7' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='28' r='6' fill='%23A8443A'/%3E%3C/svg%3E">
 <style>
@@ -81,12 +81,17 @@ a{color:inherit;text-decoration:none}
   background:rgba(168,68,58,.1);color:var(--red)}
 .pk-play.playing{background:var(--red);color:#fff}
 
-/* 维度预览 */
+/* 维度预览：带图标 */
+.dim-ic{display:block;flex:0 0 auto}
 .home-dims{margin-top:34px}
-.hd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.hd-item{padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
-.hd-item b{display:block;font-size:13.5px;font-weight:800}
-.hd-item span{display:block;font-size:10px;color:var(--mute);letter-spacing:.1em;font-weight:700;margin-top:1px}
+.hd-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.hd-item{padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:10px;
+  display:flex;align-items:center;gap:10px}
+.hd-ic{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(168,68,58,.09);color:var(--red)}
+.hd-txt{min-width:0;flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hd-item b{font-size:13.5px;font-weight:800;white-space:nowrap}
+.hd-en{font-size:9.5px;color:var(--mute);letter-spacing:.09em;font-weight:700;white-space:nowrap}
 
 /* 说明卡 */
 .notice-card{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
@@ -159,23 +164,32 @@ a{color:inherit;text-decoration:none}
 .rh-inner{position:relative;z-index:1}
 .rh-kicker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:rgba(246,241,231,.62)}
 .rh-region{font-size:11px;font-weight:800;letter-spacing:.1em;color:rgba(246,241,231,.5);margin-top:6px}
-.rh-name{font-size:clamp(34px,9.4vw,48px);font-weight:900;line-height:1.14;letter-spacing:.02em;margin-top:14px}
-.rh-en{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:rgba(246,241,231,.48);margin-top:6px}
-.rh-voice{font-size:14px;line-height:1.8;color:rgba(246,241,231,.88);margin-top:14px;
-  padding-left:13px;border-left:2px solid rgba(168,68,58,.7);font-style:italic}
-.rh-photo{margin-top:18px;border-radius:12px;overflow:hidden;position:relative;background:#0E1725;
-  display:flex;align-items:center;justify-content:center;min-height:180px}
-.rh-photo img{width:auto;max-width:100%;height:auto;max-height:400px;object-fit:contain;display:block}
-.rh-play{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
-  padding:10px 22px;border-radius:100px;background:rgba(246,241,231,.94);color:var(--ink);
-  font-size:13px;font-weight:900;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);white-space:nowrap}
-.rh-play.playing{background:var(--red);color:#fff}
-.rh-score{display:flex;align-items:baseline;gap:10px;margin-top:18px;padding-top:15px;
-  border-top:1px solid rgba(246,241,231,.14);flex-wrap:wrap}
-.rhs-num{font-size:34px;font-weight:900;line-height:1}
-.rhs-num span{font-size:15px;margin-left:1px}
-.rhs-label{font-size:11px;color:rgba(246,241,231,.5);font-weight:800;letter-spacing:.08em}
-.rhs-reso{margin-left:auto;font-size:12px;font-weight:800;color:#D9BBA6}
+.rh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:14px}
+.rh-text{min-width:0;flex:1}
+.rh-name{font-size:clamp(30px,8.6vw,42px);font-weight:900;line-height:1.12;letter-spacing:.02em}
+.rh-en{font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(246,241,231,.45);margin-top:4px}
+.rh-score{flex:0 0 auto;text-align:right;padding-top:2px}
+.rhs-num{font-size:clamp(28px,7.8vw,38px);font-weight:900;line-height:1;color:#E8C9A8}
+.rhs-num span{font-size:13px;margin-left:1px}
+.rhs-label{font-size:10px;color:rgba(246,241,231,.42);font-weight:800;letter-spacing:.1em;margin-top:3px}
+.rh-voice{font-size:13px;line-height:1.75;color:rgba(246,241,231,.82);margin-top:12px;
+  padding-left:11px;border-left:2px solid rgba(168,68,58,.65);font-style:italic}
+/* 图片：浅色容器 + 完整主体，按钮独立在容器外 */
+.rh-photo{margin-top:14px;border-radius:12px;overflow:hidden;position:relative;
+  background:#ECEAE3;height:200px;display:flex;align-items:center;justify-content:center}
+.rh-photo img{width:100%;height:200px;object-fit:contain;display:block;mix-blend-mode:multiply}
+/* 试听按钮：放在图片下方的独立行 */
+.rh-audio{display:flex;align-items:center;gap:8px;margin-top:11px}
+.rh-play{display:inline-flex;align-items:center;gap:5px;
+  padding:8px 16px;border-radius:100px;background:rgba(246,241,231,.14);
+  border:1px solid rgba(246,241,231,.3);color:var(--paper);
+  font-size:11.5px;font-weight:800;white-space:nowrap;transition:background .15s}
+.rh-play:active{background:rgba(246,241,231,.24)}
+.rh-play.playing{background:var(--red);border-color:var(--red);color:#fff}
+.rh-audio-note{font-size:10.5px;color:rgba(246,241,231,.4);font-weight:700}
+.rh-meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;
+  border-top:1px solid rgba(246,241,231,.13);font-size:11px;font-weight:800;
+  color:rgba(246,241,231,.52);letter-spacing:.04em}
 
 /* 通用区块 */
 .sec{margin-top:34px}
@@ -193,28 +207,48 @@ a{color:inherit;text-decoration:none}
 .tags span{font-size:11.5px;font-weight:800;padding:5px 13px;border-radius:100px;
   background:rgba(168,68,58,.1);color:var(--red)}
 
-/* 维度条 */
-.dim-list{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.db-row{display:flex;align-items:center;gap:10px;padding:6px 0}
-.db-n{flex:0 0 62px;font-size:12px;font-weight:800;color:var(--ink2)}
-.db-track{flex:1;height:5px;background:rgba(27,42,65,.08);border-radius:3px;position:relative}
-.db-track i{position:absolute;top:-2.5px;width:10px;height:10px;border-radius:50%;
-  background:var(--red);box-shadow:0 0 0 3px rgba(168,68,58,.15);transform:translateX(-50%)}
-.db-v{flex:0 0 26px;text-align:right;font-family:monospace;font-size:11px;font-weight:700;color:var(--mute)}
+/* 维度条：两列，按高低分色 */
+.dim-list{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.db-row{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:9px;
+  background:#fff;border:1px solid var(--line)}
+.db-ic{flex:0 0 15px;display:grid;place-items:center;color:var(--mute)}
+.db-n{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.db-track{flex:1;min-width:22px;height:4px;background:rgba(27,42,65,.08);border-radius:2px;overflow:hidden}
+.db-track i{display:block;height:100%;border-radius:2px;transition:width .5s ease}
+.db-v{flex:0 0 18px;text-align:right;font-family:monospace;font-size:10.5px;font-weight:700;color:var(--mute)}
+/* 三档配色 */
+.lv-hi{background:rgba(168,68,58,.05);border-color:rgba(168,68,58,.2)}
+.lv-hi .db-ic{color:var(--red)}
+.lv-hi .db-track i{background:var(--red)}
+.lv-hi .db-v{color:var(--red)}
+.lv-mid .db-ic{color:#9A7B3C}
+.lv-mid .db-track i{background:#C79A4A}
+.lv-mid .db-v{color:#9A7B3C}
+.lv-lo .db-ic{color:#8A94A2}
+.lv-lo .db-track i{background:#A9B3C0}
+.lv-lo .db-v{color:#8A94A2}
 
 /* 雷达 */
-.radar-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:14px}
+.radar-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:6px;margin-top:12px;max-width:330px;margin-left:auto;margin-right:auto}
 .radar-svg{width:100%;height:auto;display:block}
-.radar-note{font-size:12px;color:var(--mute);line-height:1.75;margin-top:10px;text-align:center}
+.radar-note{font-size:11.5px;color:var(--mute);line-height:1.7;margin-top:8px;text-align:center}
 
-.strong-weak{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.sw-col{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.sw-t{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--red);margin-bottom:9px}
-.sw-item{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:12.5px;
-  border-bottom:1px dashed var(--line)}
+/* 强项弱项：图标化卡片 */
+.strong-weak{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sw-col{border-radius:12px;padding:13px 14px;border:1px solid var(--line);background:#fff}
+.sw-col.up{border-color:rgba(168,68,58,.22);background:linear-gradient(180deg,rgba(168,68,58,.055),rgba(255,255,255,0))}
+.sw-col.down{border-color:rgba(46,90,120,.18);background:linear-gradient(180deg,rgba(46,90,120,.045),rgba(255,255,255,0))}
+.sw-t{font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--red);margin-bottom:9px;
+  display:flex;align-items:center;gap:5px}
+.sw-col.down .sw-t{color:var(--blue)}
+.sw-item{display:flex;align-items:center;gap:6px;padding:6px 0;font-size:12px;
+  border-bottom:1px dashed rgba(221,212,191,.8)}
 .sw-item:last-child{border:none}
-.sw-item b{font-weight:800;color:var(--ink)}
-.sw-item span{color:var(--mute);font-size:11.5px}
+.sw-ic{flex:0 0 14px;display:grid;place-items:center;color:var(--red)}
+.sw-col.down .sw-ic{color:var(--blue)}
+.sw-item b{font-weight:800;color:var(--ink);flex:1}
+.sw-v{color:var(--mute);font-size:10.5px;white-space:nowrap}
 
 /* 入门 */
 .start-box{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
@@ -223,7 +257,17 @@ a{color:inherit;text-decoration:none}
 .sb-item b{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--red);margin-bottom:5px}
 .sb-item p{font-size:13.5px;line-height:1.85;color:var(--ink2)}
 
-/* 排行 */
+/* 播放按钮（图标 + 文字） */
+.pl-ic{display:inline-flex;align-items:center;justify-content:center;
+  font-size:9px;margin-right:5px;line-height:1;vertical-align:1px}
+.rh-play .pl-ic{font-size:8.5px}
+/* 榜单项可点 + 试听键 */
+.rank-board li{cursor:pointer;transition:background .15s}
+.rank-board li:active{background:rgba(27,42,65,.04)}
+.rb-snd{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(27,42,65,.06);color:var(--ink2);transition:background .15s,color .15s}
+.rb-snd .pl-ic{margin:0;font-size:8px}
+.rb-snd.playing{background:var(--red);color:#fff}
 .rank-board{list-style:none;margin-top:6px}
 .rank-board li{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rb-no{flex:0 0 22px;font-family:monospace;font-size:11px;font-weight:800;color:var(--mute)}
@@ -253,7 +297,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- 响应式 ---------- */
 @media(min-width:680px){
   .home-wrap,.q-wrap,.res-wrap{max-width:760px}
-  .hd-grid{grid-template-columns:repeat(5,1fr)}
+  .hd-grid{grid-template-columns:repeat(2,1fr)}
   .rank-rest{grid-template-columns:repeat(3,1fr)}
   .rh-photo img{max-height:440px}
   .notice-card ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
@@ -273,7 +317,7 @@ a{color:inherit;text-decoration:none}
   <div class="home-wrap">
     <div class="home-top">
       <div class="home-arch">INSTRUMENT SPIRIT · 乐器人格</div>
-      <div class="home-brand">器灵</div>
+      <div class="home-brand">乐灵</div>
       <div class="home-sub">你适合学什么乐器？</div>
       <div class="home-line"></div>
       <p class="home-lead">
@@ -291,12 +335,6 @@ a{color:inherit;text-decoration:none}
 
     <button class="btn-start" id="btnStart">开始探索 →</button>
     <div class="home-hint">凭第一直觉作答 · 答案只在你的设备</div>
-
-    <div class="inst-strip">
-      <div class="inst-strip-t">点击任意乐器，听听它的声音</div>
-      <div class="inst-row" id="homeInsts"></div>
-    </div>
-    <div class="inst-peek" id="instPeek"></div>
 
     <div class="home-dims">
       <div class="inst-strip-t">从十个侧面看你</div>
@@ -318,7 +356,7 @@ a{color:inherit;text-decoration:none}
       <div id="historyList"></div>
     </div>
 
-    <div class="home-foot">器灵 · 乐器人格测试 · 结果仅保存在你的设备</div>
+    <div class="home-foot">乐灵 · 乐器人格测试 · 结果仅保存在你的设备</div>
   </div>
 </div>
 
@@ -352,21 +390,31 @@ a{color:inherit;text-decoration:none}
 
 <script>
 /* ============================================================
-   器灵 · 你适合学什么乐器
+   乐灵 · 你适合学什么乐器
    数据层：10 维 + 24 件乐器画像 + 30 题
    ============================================================ */
 
 const DIMS = [
-  {k:'BRI',  n:'音色明暗', en:'TIMBRE',    d:'偏爱清亮穿透，还是低回温厚', lo:'低回温厚', hi:'清亮穿透'},
-  {k:'MEL',  n:'旋律节奏', en:'MELODY',    d:'先抓住一条线，还是先踩住一个点', lo:'节奏点', hi:'旋律线'},
-  {k:'SOLO', n:'独奏合奏', en:'ENSEMBLE',  d:'一个人完成，还是喜欢有人在旁', lo:'合奏', hi:'独奏'},
-  {k:'PRC',  n:'精微程度', en:'PRECISION', d:'对毫厘之差是否较真', lo:'宽松', hi:'较真'},
-  {k:'OUT',  n:'外放内敛', en:'EXPRESS',   d:'把情绪推出去，还是收在里面', lo:'内敛', hi:'外放'},
-  {k:'SYS',  n:'体系规矩', en:'SYSTEM',    d:'愿按教材一级级走，还是自己摸', lo:'自学', hi:'体系'},
-  {k:'EAS',  n:'文化根系', en:'ROOTS',     d:'被东方气韵打动，还是西式结构', lo:'西式', hi:'东方'},
-  {k:'PHY',  n:'身体投入', en:'PHYSIQUE',  d:'手指轻巧，还是全身使力', lo:'轻巧', hi:'全身'},
-  {k:'IMP',  n:'即兴空间', en:'IMPROV',    d:'喜欢照着谱，还是喜欢现场改', lo:'照谱', hi:'即兴'},
-  {k:'SOC',  n:'场景社交', en:'SOCIAL',    d:'为一个人独处，还是为一群人', lo:'独处', hi:'众人'}
+  {k:'BRI',  n:'音色明暗', en:'TIMBRE',    d:'偏爱清亮穿透，还是低回温厚', lo:'低回温厚', hi:'清亮穿透',
+   ic:'M12 3v18M12 7l6-4v10l-6 4z'},
+  {k:'MEL',  n:'旋律节奏', en:'MELODY',    d:'先抓住一条线，还是先踩住一个点', lo:'节奏点', hi:'旋律线',
+   ic:'M4 14c2-6 4-6 6-1s4 5 6-1 3-4 4-2'},
+  {k:'SOLO', n:'独奏合奏', en:'ENSEMBLE',  d:'一个人完成，还是喜欢有人在旁', lo:'合奏', hi:'独奏',
+   ic:'M12 4a3 3 0 100 6 3 3 0 000-6zM6 20c0-3.3 2.7-6 6-6s6 2.7 6 6'},
+  {k:'PRC',  n:'精微程度', en:'PRECISION', d:'对毫厘之差是否较真', lo:'宽松', hi:'较真',
+   ic:'M12 12m-7 0a7 7 0 1014 0 7 7 0 10-14 0M12 5v3M12 16v3M5 12h3M16 12h3M12 12m-1.5 0a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0'},
+  {k:'OUT',  n:'外放内敛', en:'EXPRESS',   d:'把情绪推出去，还是收在里面', lo:'内敛', hi:'外放',
+   ic:'M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13'},
+  {k:'SYS',  n:'体系规矩', en:'SYSTEM',    d:'愿按教材一级级走，还是自己摸', lo:'自学', hi:'体系',
+   ic:'M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z'},
+  {k:'EAS',  n:'文化根系', en:'ROOTS',     d:'被东方气韵打动，还是西式结构', lo:'西式', hi:'东方',
+   ic:'M12 21V9M12 9c0-4-3-6-6-6 0 4 2 6 6 6zM12 9c0-4 3-6 6-6 0 4-2 6-6 6zM12 14c0-3 2-5 5-5'},
+  {k:'PHY',  n:'身体投入', en:'PHYSIQUE',  d:'手指轻巧，还是全身使力', lo:'轻巧', hi:'全身',
+   ic:'M13 4a2 2 0 11-4 0 2 2 0 014 0zM9 21l1-6-2-3 2-4h4l2 4-2 3 1 6'},
+  {k:'IMP',  n:'即兴空间', en:'IMPROV',    d:'喜欢照着谱，还是喜欢现场改', lo:'照谱', hi:'即兴',
+   ic:'M12 3l2.2 5.6L20 10l-4.5 3.6L17 20l-5-3.2L7 20l1.5-6.4L4 10l5.8-1.4z'},
+  {k:'SOC',  n:'场景社交', en:'SOCIAL',    d:'为一个人独处，还是为一群人', lo:'独处', hi:'众人',
+   ic:'M9 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 2.5-5 7-5s7 2 7 5M17 8a2.5 2.5 0 100-5M22 19c0-2.5-1.6-4-4-4.5'}
 ];
 
 /* 24 件乐器。vec 顺序 = DIMS 顺序，0-100 */
@@ -886,7 +934,7 @@ const MACROS = [
   { k:'keys', n:'键与击', en:'KEYS', ks:['piano','accordion','marimba','drums'] }
 ];
 /* ============================================================
-   器灵 · 匹配算法 v2
+   乐灵 · 匹配算法 v2
    核心思想：不比较绝对分数，比较「相对位置」。
    1) 用户 raw 分 → 在「随机作答基线分布」中的百分位（0-100）
    2) 乐器向量 → 在「24 件乐器分布」中的百分位（0-100）
@@ -1091,57 +1139,33 @@ function computeResult(answers){
   };
 }
 /* ============================================================
-   器灵 · 渲染层
+   乐灵 · 渲染层
    ============================================================ */
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
+function icon(k, size){
+  const d = DIMS.find(x => x.k === k);
+  if (!d) return '';
+  const s = size || 20;
+  return `<svg class="dim-ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"
+    stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <path d="${d.ic}"/></svg>`;
+}
+
 /* ---------- 首页 ---------- */
 function renderHome(){
-  // 24 件乐器横向滚动橱窗
-  const row = $('#homeInsts');
-  if (row){
-    row.innerHTML = INSTR.map((x, i) => `
-      <div class="hi-card" data-k="${x.k}">
-        <div class="hi-photo"><img ${i < 6 ? `src="${x.img}"` : `data-src="${x.img}"`} alt="${x.n}" loading="lazy" decoding="async"></div>
-        <div class="hi-name">${x.n}</div>
-      </div>`).join('');
-    $$('#homeInsts .hi-card').forEach(c => {
-      c.onclick = () => {
-        const inst = INSTR.find(i => i.k === c.dataset.k);
-        if (inst) selectHome(inst);
-      };
-    });
-  }
-
-  // 10 维预览
+  // 10 维预览（带图标）
   const dims = $('#homeDims');
   if (dims) dims.innerHTML = DIMS.map(d => `
-    <div class="hd-item"><b>${d.n}</b><span>${d.en}</span></div>`).join('');
+    <div class="hd-item">
+      <span class="hd-ic">${icon(d.k, 19)}</span>
+      <span class="hd-txt"><b>${d.n}</b><span class="hd-en">${d.en}</span></span>
+    </div>`).join('');
 
   const cnt = $('#instCount');
   if (cnt) cnt.textContent = INSTR.length;
-}
-
-function selectHome(inst){
-  // 首页预览：点乐器看简介
-  const box = $('#instPeek');
-  if (!box) return;
-  box.innerHTML = `
-    <div class="pk-inner">
-      <div class="pk-photo"><img src="${inst.img}" alt="${inst.n}"></div>
-      <div class="pk-body">
-        <div class="pk-reg">${inst.reg === 'c' ? '民族乐器' : '西洋乐器'} · ${inst.fam}</div>
-        <h3>${inst.n}</h3>
-        <div class="pk-en">${inst.en}</div>
-        <p>${inst.desc}</p>
-        <button class="pk-play" data-snd="${inst.snd}">▶ 试听一小段</button>
-      </div>
-    </div>`;
-  box.classList.add('on');
-  const btn = box.querySelector('.pk-play');
-  if (btn) btn.onclick = () => playInst(inst.snd, btn);
 }
 
 /* ---------- 答题页 ---------- */
@@ -1223,14 +1247,15 @@ function renderResult(R){
   // 10 维雷达数据
   const radar = radarSVG(R);
 
-  // 匹配榜
+  // 匹配榜（前 6 名可试听）
   const board = R.ranked.slice(0, 6).map((x, i) => `
-    <li>
+    <li data-k="${x.inst.k}">
       <span class="rb-no">${String(i + 1).padStart(2, '0')}</span>
       <span class="rb-name">${x.inst.n}</span>
       <span class="rb-reg">${x.inst.reg === 'c' ? '民' : '西'}</span>
       <span class="rb-bar"><i style="width:${x.pct}%"></i></span>
       <span class="rb-pct">${x.pct}%</span>
+      <button class="rb-snd" title="试听"><span class="pl-ic">▶</span></button>
     </li>`).join('');
 
   // 其余 18 件
@@ -1240,13 +1265,15 @@ function renderResult(R){
       <span class="rs-pct">${x.pct}%</span>
     </div>`).join('');
 
-  // 维度条
+  // 维度条：两列布局，带图标与彩色填充
   const dimBars = R.dimStats.map(d => {
-    const pos = d.v;   // 0-100 百分位
-    return `<div class="db-row">
+    const pos = Math.round(d.v);
+    const lvl = pos >= 70 ? 'hi' : (pos >= 40 ? 'mid' : 'lo');
+    return `<div class="db-row lv-${lvl}">
+      <span class="db-ic">${icon(d.k, 15)}</span>
       <span class="db-n">${d.n}</span>
-      <span class="db-track"><i style="left:${pos}%"></i></span>
-      <span class="db-v">${Math.round(pos)}</span>
+      <span class="db-track"><i style="width:${pos}%"></i></span>
+      <span class="db-v">${pos}</span>
     </div>`;
   }).join('');
 
@@ -1254,19 +1281,29 @@ function renderResult(R){
   <!-- 结果主卡 -->
   <section class="res-hero">
     <div class="rh-inner">
-      <div class="rh-kicker">✦ 器灵 · 你的乐器画像</div>
+      <div class="rh-kicker">✦ 乐灵 · 你的乐器画像</div>
       <div class="rh-region">${region} · ${t.fam} · NO.${String(INSTR.indexOf(t) + 1).padStart(2, '0')}</div>
-      <h1 class="rh-name">${t.n}</h1>
-      <div class="rh-en">${t.en}</div>
+      <div class="rh-top">
+        <div class="rh-text">
+          <h1 class="rh-name">${t.n}</h1>
+          <div class="rh-en">${t.en}</div>
+        </div>
+        <div class="rh-score">
+          <div class="rhs-num">${R.topPct}<span>%</span></div>
+          <div class="rhs-label">契合度</div>
+        </div>
+      </div>
       <p class="rh-voice">「${t.voice}」</p>
       <div class="rh-photo">
         <img src="${t.img}" alt="${t.n}">
-        <button class="rh-play" id="btnPlayMain">▶ 试听这件乐器</button>
       </div>
-      <div class="rh-score">
-        <div class="rhs-num">${R.topPct}<span>%</span></div>
-        <div class="rhs-label">灵魂契合度</div>
-        <div class="rhs-reso">共鸣值 ${R.resonance}%</div>
+      <div class="rh-audio">
+        <button class="rh-play" id="btnPlayMain"><span class="pl-ic">▶</span>试听这段音色</button>
+        <span class="rh-audio-note">6 个音 · 约 2 秒</span>
+      </div>
+      <div class="rh-meta">
+        <span>共鸣值 ${R.resonance}%</span>
+        <span>${t.tags.slice(0, 2).join(' · ')}</span>
       </div>
     </div>
   </section>
@@ -1277,11 +1314,10 @@ function renderResult(R){
     <h2>为什么是${t.n}</h2>
     <p class="lead">${t.desc}</p>
     <div class="why-box">
-      <div class="why-t">它和你的相似之处</div>
+      <div class="why-t">${icon('SOLO', 14)} 它和你的相似之处</div>
       <p>${t.why}</p>
     </div>
     <div class="tags">${t.tags.map(x => `<span>${x}</span>`).join('')}</div>
-    <div class="dim-list">${dimBars}</div>
   </section>
 
   <!-- 十维画像 -->
@@ -1289,15 +1325,16 @@ function renderResult(R){
     <div class="sec-k">YOUR PROFILE</div>
     <h2>你的十个侧面</h2>
     <div class="radar-wrap">${radar}</div>
-    <p class="radar-note">外侧是你的倾向，内侧是${t.n}的画像。两者越贴合，说明这件乐器越像你。</p>
+    <p class="radar-note">实线是你，虚线是${t.n}。两者越贴合，说明这件乐器越像你。</p>
+    <div class="dim-list">${dimBars}</div>
     <div class="strong-weak">
-      <div class="sw-col">
+      <div class="sw-col up">
         <div class="sw-t">最突出的三面</div>
-        ${R.strongDims.map(d => `<div class="sw-item"><b>${d.n}</b><span>${d.hi}</span></div>`).join('')}
+        ${R.strongDims.map(d => `<div class="sw-item"><span class="sw-ic">${icon(d.k, 14)}</span><b>${d.n}</b><span class="sw-v">${d.hi}</span></div>`).join('')}
       </div>
-      <div class="sw-col">
+      <div class="sw-col down">
         <div class="sw-t">相对安静的两面</div>
-        ${R.weakDims.map(d => `<div class="sw-item"><b>${d.n}</b><span>${d.lo}</span></div>`).join('')}
+        ${R.weakDims.map(d => `<div class="sw-item"><span class="sw-ic">${icon(d.k, 14)}</span><b>${d.n}</b><span class="sw-v">${d.lo}</span></div>`).join('')}
       </div>
     </div>
   </section>
@@ -1335,28 +1372,20 @@ function renderResult(R){
       <p class="share-tip">保存后可以分享给朋友，看看谁和你是同一件乐器。</p>
     </div>
   </section>
-
-  <!-- 指南 -->
-  <section class="sec">
-    <div class="sec-k">MORE</div>
-    <h2>想了解更多乐器</h2>
-    <p class="lead">24 件乐器各有脾性。如果你的第二、第三名也在榜上，不妨都试听一下——有时候真正适合你的，是排在第三的那件。</p>
-  </section>
   `;
 }
 
 function radarSVG(R){
   const n = DIMS.length;
-  const cx = 180, cy = 175, R0 = 118;
+  const cx = 150, cy = 145, R0 = 88;
   const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
 
   const pts = (vals) => vals.map((v, i) => {
-    const r = R0 * Math.max(0.06, v / 100);
+    const r = R0 * Math.max(0.05, v / 100);
     return [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
   });
 
   const userPts = pts(R.vec);
-  const topIdx = INSTR.indexOf(R.top);
   const instPts = pts(DIMS.map((d, i) => {
     const vals = INSTR.map(x => x.vec[i]);
     const v = R.top.vec[i];
@@ -1370,26 +1399,26 @@ function radarSVG(R){
       const r = R0 * k;
       return [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r].join(',');
     }).join(' ');
-    return `<polygon points="${p}" fill="none" stroke="rgba(27,42,65,.12)" stroke-width="1"/>`;
+    return `<polygon points="${p}" fill="none" stroke="rgba(27,42,65,.11)" stroke-width="1"/>`;
   }).join('');
 
   const axes = DIMS.map((d, i) => {
     const x = cx + Math.cos(ang(i)) * R0, y = cy + Math.sin(ang(i)) * R0;
-    const lx = cx + Math.cos(ang(i)) * (R0 + 26), ly = cy + Math.sin(ang(i)) * (R0 + 26);
-    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(27,42,65,.10)"/>
-      <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11" fill="#6B6455" font-weight="700">${d.n}</text>`;
+    const lx = cx + Math.cos(ang(i)) * (R0 + 21), ly = cy + Math.sin(ang(i)) * (R0 + 21);
+    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(27,42,65,.09)"/>
+      <text x="${lx}" y="${ly + 3.5}" text-anchor="middle" font-size="9.5" fill="#6B6455" font-weight="700">${d.n}</text>`;
   }).join('');
 
-  return `<svg viewBox="0 0 360 380" class="radar-svg">
+  return `<svg viewBox="0 0 300 290" class="radar-svg">
     ${grid}${axes}
-    <polygon points="${poly(instPts)}" fill="rgba(168,68,58,.14)" stroke="#A8443A" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <polygon points="${poly(userPts)}" fill="rgba(46,90,120,.18)" stroke="#2E5A78" stroke-width="2"/>
-    ${userPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#2E5A78"/>`).join('')}
-    <g transform="translate(14,352)">
-      <rect x="0" y="-8" width="12" height="12" fill="rgba(46,90,120,.18)" stroke="#2E5A78" stroke-width="2"/>
-      <text x="18" y="2" font-size="11" fill="#4A5262" font-weight="700">你</text>
-      <rect x="62" y="-8" width="12" height="12" fill="rgba(168,68,58,.14)" stroke="#A8443A" stroke-dasharray="3 2"/>
-      <text x="80" y="2" font-size="11" fill="#4A5262" font-weight="700">${R.top.n}</text>
+    <polygon points="${poly(instPts)}" fill="rgba(168,68,58,.13)" stroke="#A8443A" stroke-width="1.4" stroke-dasharray="3.5 2.5"/>
+    <polygon points="${poly(userPts)}" fill="rgba(46,90,120,.17)" stroke="#2E5A78" stroke-width="1.8"/>
+    ${userPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#2E5A78"/>`).join('')}
+    <g transform="translate(96,272)">
+      <rect x="0" y="-6" width="9" height="9" fill="rgba(46,90,120,.17)" stroke="#2E5A78" stroke-width="1.6"/>
+      <text x="14" y="2" font-size="9.5" fill="#4A5262" font-weight="700">你</text>
+      <rect x="46" y="-6" width="9" height="9" fill="rgba(168,68,58,.13)" stroke="#A8443A" stroke-dasharray="3 2" stroke-width="1.4"/>
+      <text x="60" y="2" font-size="9.5" fill="#4A5262" font-weight="700">${R.top.n}</text>
     </g>
   </svg>`;
 }
@@ -1397,6 +1426,21 @@ function radarSVG(R){
 function bindResultEvents(){
   const b1 = $('#btnPlayMain');
   if (b1) b1.onclick = () => playInst(RESULT.top.snd, b1);
+
+  // 预加载该乐器音频，点下即响
+  preloadInst(RESULT.top.snd);
+
+  // 榜单里每件乐器可单独试听
+  $$('.rank-board li').forEach(li => {
+    li.onclick = () => {
+      const k = li.dataset.k;
+      const inst = INSTR.find(x => x.k === k);
+      if (!inst) return;
+      const snd = li.querySelector('.rb-snd');
+      if (snd) playInst(inst.snd, snd);
+    };
+  });
+
   const save = $('#btnSave');
   if (save) save.onclick = saveCard;
   const again = $('#btnAgain');
@@ -1415,74 +1459,101 @@ function showPage(id){
   $$('.pg').forEach(p => p.classList.toggle('on', p.id === id));
 }
 /* ============================================================
-   器灵 · 音频与分享卡
-   音频：用 5 个音高采样在客户端合成一小段旋律（Web Audio / Audio 元素）
+   乐灵 · 音频与分享卡
+   音频：用 5 个音高采样合成一小段旋律（Audio 元素 + 定时调度）
    ============================================================ */
 
-/* ---------- 音频播放 ---------- */
 const SND_NOTES = ['C4', 'E4', 'G4', 'A4', 'C5'];
 const SND_PATH = 'inst-assets/snd/';
 const sndCache = {};
-let curAudio = null;
+let playTimer = null;
+let curPlayBtn = null;
 
 function sndURL(gm, note){
   return SND_PATH + gm + '_' + note + '.mp3';
 }
 
-function preloadNote(gm, note){
+function getAudio(gm, note){
   const key = gm + '_' + note;
-  if (sndCache[key]) return;
-  const a = new Audio();
-  a.src = sndURL(gm, note);
-  a.preload = 'auto';
-  sndCache[key] = a;
-}
-
-/* 播放一小段：5 个音依次弹，形成一句短旋律 */
-function playInst(gm, btn){
-  if (!gm) return;
-  // 停掉上一个
-  stopAll();
-
-  if (btn){
-    btn.classList.add('playing');
-    btn.textContent = '♪ 正在播放…';
+  if (!sndCache[key]){
+    const a = new Audio();
+    a.src = sndURL(gm, note);
+    a.preload = 'auto';
+    sndCache[key] = a;
   }
-
-  const seq = [0, 1, 2, 1, 3, 4];       // 音序：CEGEGAC
-  let i = 0;
-
-  const playNext = () => {
-    if (i >= seq.length){
-      if (btn){
-        btn.classList.remove('playing');
-        btn.textContent = btn.dataset.orig || '▶ 试听一小段';
-      }
-      return;
-    }
-    const note = SND_NOTES[seq[i]];
-    preloadNote(gm, note);
-    const a = sndCache[gm + '_' + note];
-    try {
-      a.currentTime = 0;
-      a.volume = 0.9;
-      a.play().catch(() => {});
-    } catch (e) {}
-    i++;
-    setTimeout(playNext, 380);
-  };
-
-  if (btn && !btn.dataset.orig) btn.dataset.orig = '▶ 试听一小段';
-  playNext();
+  return sndCache[key];
 }
 
+/* 预热：进入结果页时把该乐器的 5 个音预加载好，点击即响 */
+function preloadInst(gm){
+  if (!gm) return;
+  SND_NOTES.forEach(n => getAudio(gm, n));
+}
+
+/* 停止所有播放 */
 function stopAll(){
+  if (playTimer){ clearTimeout(playTimer); playTimer = null; }
   Object.values(sndCache).forEach(a => {
     try { a.pause(); a.currentTime = 0; } catch (e) {}
   });
+  if (curPlayBtn){
+    curPlayBtn.classList.remove('playing');
+    curPlayBtn.innerHTML = '<span class="pl-ic">▶</span>试听';
+    curPlayBtn = null;
+  }
 }
 
-/* ---------- 分享卡 ---------- */
+/* 播放一小段旋律：上行琶音 + 回落，共 6 个音 */
+function playInst(gm, btn){
+  if (!gm) return;
+
+  // 正在播同一件 → 再点一次就停
+  if (btn && btn === curPlayBtn){
+    stopAll();
+    return;
+  }
+  stopAll();
+
+  if (btn){
+    curPlayBtn = btn;
+    btn.classList.add('playing');
+    btn.innerHTML = '<span class="pl-ic">❚❚</span>播放中';
+  }
+
+  // 预加载
+  SND_NOTES.forEach(n => getAudio(gm, n));
+
+  const seq = [0, 1, 2, 3, 4, 3];     // C E G A C A —— 上行再回落
+  const gap = 330;
+  let i = 0;
+
+  const tick = () => {
+    if (i >= seq.length){
+      // 收尾
+      playTimer = setTimeout(() => {
+        if (curPlayBtn){
+          curPlayBtn.classList.remove('playing');
+          curPlayBtn.innerHTML = '<span class="pl-ic">▶</span>试听';
+          curPlayBtn = null;
+        }
+        playTimer = null;
+      }, 700);
+      return;
+    }
+    const a = getAudio(gm, SND_NOTES[seq[i]]);
+    try {
+      a.currentTime = 0;
+      a.volume = 0.85;
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    } catch (e) {}
+    i++;
+    playTimer = setTimeout(tick, gap);
+  };
+
+  tick();
+}
+
 function drawShareCard(){
   const cv = $('#shareCanvas');
   if (!cv || !RESULT) return;
@@ -1665,10 +1736,11 @@ function renderHistory(){
     </div>`;
   }).join('');
 }
+
 </script>
 <script>
 /* ============================================================
-   器灵 · 启动
+   乐灵 · 启动
    ============================================================ */
 
 (function boot(){
@@ -1717,22 +1789,6 @@ function renderHistory(){
       goPrev();
     }
   });
-
-  // 首页乐器图懒加载：只加载视口附近的，其余滚动到再取
-  const imgs = [...document.querySelectorAll('#homeInsts img')];
-  const loadImg = img => {
-    if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-  };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) { loadImg(en.target); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '300px' });
-    imgs.forEach(i => { if (i.dataset.src) io.observe(i); });
-  } else {
-    imgs.forEach(loadImg);
-  }
 })();
 </script>
 </body>
