@@ -424,14 +424,14 @@ a{color:inherit;text-decoration:none}
       <p class="home-lead">
         每件乐器都有自己的脾气。<br>
         不是你挑它，是它认不认你。<br>
-        三十道题，<b>找到那件与你同频的乐器</b>。
+        <span id="qWord">四十</span>道题，<b>找到那件与你同频的乐器</b>。
       </p>
     </div>
 
     <div class="home-stats">
-      <div><b>30</b><span>道情境题</span></div>
+      <div><b id="qCount">40</b><span>道情境题</span></div>
       <div><b id="instCount">24</b><span>件中西乐器</span></div>
-      <div><b id="minutesCount">3</b><span>分钟完成</span></div>
+      <div><b id="minutesCount">4</b><span>分钟完成</span></div>
     </div>
 
     <button class="btn-start" id="btnStart">开始探索 →</button>
@@ -1473,7 +1473,21 @@ function renderHome(){
   const cnt = $('#instCount');
   if (cnt) cnt.textContent = INSTR.length;
 
-  // 完成时间：按每题 6 秒估算（30 题 ≈ 3 分钟），随题目数量自动变化
+  // 题数与完成时间：都随 QUESTIONS 自动变化
+  const qc = $('#qCount');
+  if (qc) qc.textContent = QUESTIONS.length;
+
+  // 中文数字（用于「四十道题」这类文案）
+  const CN = ['零','一','二','三','四','五','六','七','八','九'];
+  const qw = $('#qWord');
+  if (qw){
+    const n = QUESTIONS.length;
+    if (n <= 10) qw.textContent = CN[n];
+    else if (n < 20) qw.textContent = '十' + (n % 10 ? CN[n % 10] : '');
+    else qw.textContent = CN[Math.floor(n / 10)] + '十' + (n % 10 ? CN[n % 10] : '');
+  }
+
+  // 每题按 6 秒估算
   const mins = $('#minutesCount');
   if (mins) mins.textContent = Math.max(1, Math.round(QUESTIONS.length * 6 / 60));
 }
