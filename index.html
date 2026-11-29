@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>器灵 · 你适合学什么乐器</title>
+<meta name="description" content="30 道情境题，从 10 个维度为你的性格匹配 24 件乐器中的一件。中西乐器各半，附试听片段与入门指引。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231B2A41'/%3E%3Cpath d='M40 70C40 60 44 54 52 50C60 46 64 40 64 32' stroke='%23F6F1E7' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='28' r='6' fill='%23A8443A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1B2A41; --ink2:#2C3E56; --ink3:#4A5262;
+  --paper:#F6F1E7; --paper2:#EFE9DC; --line:#DDD4BF;
+  --red:#A8443A; --red-d:#8C3630; --gold:#C08A2E;
+  --mute:#8B8271; --dim:#6B6455;
+  --blue:#2E5A78;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--paper);color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+
+.pg{display:none;min-height:100vh}
+.pg.on{display:block}
+
+/* ============ 首页 ============ */
+#p0{padding:0}
+.home-wrap{max-width:720px;margin:0 auto;padding:0 24px 60px}
+
+.home-top{padding:44px 0 30px;text-align:center}
+.home-arch{font-size:10.5px;font-weight:900;letter-spacing:.24em;color:var(--red);margin-bottom:16px}
+.home-brand{font-size:clamp(46px,13vw,72px);font-weight:900;letter-spacing:.06em;line-height:1.1;
+  background:linear-gradient(160deg,#1B2A41,#3A4E68 62%,#1B2A41);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.home-sub{font-size:clamp(15px,4.2vw,19px);font-weight:800;color:var(--ink2);margin-top:10px;letter-spacing:.02em}
+.home-line{width:56px;height:3px;background:var(--red);margin:20px auto;border-radius:2px}
+.home-lead{font-size:14.5px;line-height:2;color:var(--dim);max-width:420px;margin:0 auto}
+.home-lead b{color:var(--red);font-weight:800}
+
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:28px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.home-stats div{padding:16px 4px;text-align:center;position:relative}
+.home-stats div+div::before{content:"";position:absolute;left:0;top:26%;height:48%;width:1px;background:var(--line)}
+.home-stats b{display:block;font-size:clamp(24px,6.6vw,32px);font-weight:900;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.home-stats span{display:block;font-size:11.5px;color:var(--mute);font-weight:700;margin-top:2px}
+
+.btn-start{display:block;width:100%;max-width:340px;margin:6px auto 0;padding:17px;
+  background:var(--ink);color:var(--paper);font-size:17px;font-weight:900;letter-spacing:.05em;
+  border-radius:100px;box-shadow:0 16px 34px -18px rgba(27,42,65,.8);transition:transform .18s,box-shadow .18s}
+.btn-start:active{transform:scale(.985)}
+.btn-start:hover{box-shadow:0 20px 40px -18px rgba(27,42,65,.9)}
+.home-hint{text-align:center;font-size:11.5px;color:var(--mute);margin-top:14px;letter-spacing:.04em}
+
+/* 乐器橱窗 */
+.inst-strip{margin:36px 0 0;overflow:hidden}
+.inst-strip-t{font-size:11.5px;font-weight:900;letter-spacing:.18em;color:var(--red);text-align:center;margin-bottom:14px}
+.inst-row{display:flex;gap:12px;overflow-x:auto;padding:4px 0 14px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.inst-row::-webkit-scrollbar{display:none}
+.hi-card{flex:0 0 108px;scroll-snap-align:start;cursor:pointer}
+.hi-photo{height:96px;border-radius:11px;overflow:hidden;background:#223;border:1px solid var(--line)}
+.hi-photo img{width:100%;height:100%;object-fit:cover}
+.hi-name{font-size:12.5px;font-weight:800;text-align:center;margin-top:7px;color:var(--ink2)}
+
+/* 点选预览 */
+.inst-peek{display:none;margin-top:18px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;box-shadow:0 16px 34px -22px rgba(27,42,65,.5)}
+.inst-peek.on{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pk-inner{display:flex;gap:16px;padding:16px}
+.pk-photo{flex:0 0 108px;height:108px;border-radius:10px;overflow:hidden;background:#223}
+.pk-photo img{width:100%;height:100%;object-fit:cover}
+.pk-reg{font-size:10.5px;font-weight:900;color:var(--red);letter-spacing:.1em}
+.pk-body h3{font-size:21px;font-weight:900;margin-top:2px}
+.pk-en{font-size:10.5px;font-weight:800;color:var(--mute);letter-spacing:.14em}
+.pk-body p{font-size:13px;color:var(--dim);line-height:1.75;margin-top:8px}
+.pk-play{margin-top:10px;font-size:12.5px;font-weight:800;padding:7px 16px;border-radius:100px;
+  background:rgba(168,68,58,.1);color:var(--red)}
+.pk-play.playing{background:var(--red);color:#fff}
+
+/* 维度预览 */
+.home-dims{margin-top:34px}
+.hd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.hd-item{padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.hd-item b{display:block;font-size:13.5px;font-weight:800}
+.hd-item span{display:block;font-size:10px;color:var(--mute);letter-spacing:.1em;font-weight:700;margin-top:1px}
+
+/* 说明卡 */
+.notice-card{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.notice-card h4{font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--red);margin-bottom:12px}
+.notice-card ul{list-style:none}
+.notice-card li{display:flex;gap:10px;padding:7px 0;font-size:13px;color:var(--dim);border-bottom:1px dashed var(--line)}
+.notice-card li:last-child{border:none}
+.notice-card li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(27,42,65,.07);
+  font-size:10.5px;font-weight:900;display:grid;place-items:center;font-style:normal;margin-top:2px}
+.notice-card li b{color:var(--ink);font-weight:800}
+
+/* 历史 */
+.history-card{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.history-card h4{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--ink2);margin-bottom:10px}
+.hist-empty{font-size:12.5px;color:var(--mute);line-height:1.7}
+.hist-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.hist-item:last-child{border:none}
+.hi-n{font-weight:800;flex:1}
+.hi-p{font-family:monospace;font-weight:700;color:var(--red)}
+.hi-t{font-size:11px;color:var(--mute)}
+
+.home-foot{text-align:center;font-size:11.5px;color:var(--mute);margin-top:38px;letter-spacing:.03em}
+
+/* ============ 答题页 ============ */
+#p1{background:var(--paper)}
+.q-wrap{max-width:600px;margin:0 auto;padding:0 22px 40px}
+.q-head{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.94);
+  backdrop-filter:blur(10px);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.q-meta{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:800;
+  letter-spacing:.08em;color:var(--mute)}
+.q-meta b{color:var(--ink);font-size:15px;font-family:monospace}
+.q-track{height:3px;background:rgba(27,42,65,.09);border-radius:2px;margin-top:9px;overflow:hidden}
+.q-track i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width .3s ease;width:0}
+.q-body{padding-top:30px}
+.q-no{font-family:monospace;font-size:11.5px;font-weight:800;color:var(--red);letter-spacing:.14em}
+.q-text{font-size:clamp(18px,5vw,22px);font-weight:800;line-height:1.65;margin:12px 0 24px;letter-spacing:-.01em}
+
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:15px 16px;text-align:left;
+  background:#fff;border:1.5px solid var(--line);border-radius:12px;
+  transition:border-color .16s,background .16s,transform .12s}
+.opt:active{transform:scale(.993)}
+.opt .ok{flex:0 0 24px;height:24px;border-radius:50%;background:rgba(27,42,65,.06);
+  font-size:11.5px;font-weight:900;display:grid;place-items:center;color:var(--mute);
+  transition:background .16s,color .16s;margin-top:1px}
+.opt .ot{flex:1;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.opt .ck{flex:0 0 auto;font-size:15px;font-weight:900;color:transparent;transition:color .16s}
+.opt.sel{border-color:var(--ink);background:rgba(27,42,65,.03)}
+.opt.sel .ok{background:var(--ink);color:var(--paper)}
+.opt.sel .ck{color:var(--red)}
+
+.q-foot{display:flex;gap:10px;margin-top:26px}
+.q-foot button{flex:1;padding:15px;border-radius:11px;font-size:14.5px;font-weight:800;transition:opacity .16s}
+#btnPrev{background:rgba(27,42,65,.05);color:var(--dim)}
+#btnPrev:disabled{opacity:.35}
+#btnNext{background:rgba(27,42,65,.12);color:var(--mute);flex:2}
+#btnNext.ready{background:var(--ink);color:var(--paper);box-shadow:0 12px 26px -16px rgba(27,42,65,.75)}
+#btnNext.submit.ready{background:var(--red)}
+.q-quit{display:block;width:100%;margin-top:16px;font-size:11.5px;color:var(--mute);text-align:center}
+
+/* ============ 结果页 ============ */
+#p2{padding-bottom:60px}
+.res-wrap{max-width:600px;margin:0 auto;padding:0 22px}
+
+.res-hero{background:linear-gradient(165deg,#16243A,#1E2E48 56%,#131E30);
+  border-radius:20px;padding:24px 22px 22px;color:var(--paper);position:relative;overflow:hidden;
+  box-shadow:0 24px 50px -26px rgba(27,42,65,.85);margin-top:20px}
+.res-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 84% 10%,rgba(168,68,58,.26),transparent 46%)}
+.rh-inner{position:relative;z-index:1}
+.rh-kicker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:rgba(246,241,231,.62)}
+.rh-region{font-size:11px;font-weight:800;letter-spacing:.1em;color:rgba(246,241,231,.5);margin-top:6px}
+.rh-name{font-size:clamp(34px,9.4vw,48px);font-weight:900;line-height:1.14;letter-spacing:.02em;margin-top:14px}
+.rh-en{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:rgba(246,241,231,.48);margin-top:6px}
+.rh-voice{font-size:14px;line-height:1.8;color:rgba(246,241,231,.88);margin-top:14px;
+  padding-left:13px;border-left:2px solid rgba(168,68,58,.7);font-style:italic}
+.rh-photo{margin-top:18px;border-radius:12px;overflow:hidden;position:relative;background:#0E1725;
+  display:flex;align-items:center;justify-content:center;min-height:180px}
+.rh-photo img{width:auto;max-width:100%;height:auto;max-height:400px;object-fit:contain;display:block}
+.rh-play{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  padding:10px 22px;border-radius:100px;background:rgba(246,241,231,.94);color:var(--ink);
+  font-size:13px;font-weight:900;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);white-space:nowrap}
+.rh-play.playing{background:var(--red);color:#fff}
+.rh-score{display:flex;align-items:baseline;gap:10px;margin-top:18px;padding-top:15px;
+  border-top:1px solid rgba(246,241,231,.14);flex-wrap:wrap}
+.rhs-num{font-size:34px;font-weight:900;line-height:1}
+.rhs-num span{font-size:15px;margin-left:1px}
+.rhs-label{font-size:11px;color:rgba(246,241,231,.5);font-weight:800;letter-spacing:.08em}
+.rhs-reso{margin-left:auto;font-size:12px;font-weight:800;color:#D9BBA6}
+
+/* 通用区块 */
+.sec{margin-top:34px}
+.sec-k{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--red);margin-bottom:6px}
+.sec h2{font-size:clamp(20px,5.4vw,25px);font-weight:900;letter-spacing:-.01em;line-height:1.35;margin-bottom:12px}
+.lead{font-size:14.5px;line-height:1.95;color:var(--ink2)}
+.lead b{color:var(--ink);font-weight:800}
+
+.why-box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);
+  border-radius:0 12px 12px 0;padding:16px 18px;margin-top:16px}
+.why-t{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+.why-box p{font-size:13.5px;line-height:1.85;color:var(--ink2)}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tags span{font-size:11.5px;font-weight:800;padding:5px 13px;border-radius:100px;
+  background:rgba(168,68,58,.1);color:var(--red)}
+
+/* 维度条 */
+.dim-list{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.db-row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.db-n{flex:0 0 62px;font-size:12px;font-weight:800;color:var(--ink2)}
+.db-track{flex:1;height:5px;background:rgba(27,42,65,.08);border-radius:3px;position:relative}
+.db-track i{position:absolute;top:-2.5px;width:10px;height:10px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 0 3px rgba(168,68,58,.15);transform:translateX(-50%)}
+.db-v{flex:0 0 26px;text-align:right;font-family:monospace;font-size:11px;font-weight:700;color:var(--mute)}
+
+/* 雷达 */
+.radar-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:14px}
+.radar-svg{width:100%;height:auto;display:block}
+.radar-note{font-size:12px;color:var(--mute);line-height:1.75;margin-top:10px;text-align:center}
+
+.strong-weak{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.sw-col{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sw-t{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--red);margin-bottom:9px}
+.sw-item{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:12.5px;
+  border-bottom:1px dashed var(--line)}
+.sw-item:last-child{border:none}
+.sw-item b{font-weight:800;color:var(--ink)}
+.sw-item span{color:var(--mute);font-size:11.5px}
+
+/* 入门 */
+.start-box{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
+.sb-item{padding:15px 18px;border-bottom:1px solid var(--line)}
+.sb-item:last-child{border:none}
+.sb-item b{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--red);margin-bottom:5px}
+.sb-item p{font-size:13.5px;line-height:1.85;color:var(--ink2)}
+
+/* 排行 */
+.rank-board{list-style:none;margin-top:6px}
+.rank-board li{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rb-no{flex:0 0 22px;font-family:monospace;font-size:11px;font-weight:800;color:var(--mute)}
+.rb-name{flex:0 0 76px;font-size:13.5px;font-weight:800}
+.rb-reg{flex:0 0 18px;font-size:10px;font-weight:900;color:var(--red);
+  background:rgba(168,68,58,.1);border-radius:4px;text-align:center;line-height:16px}
+.rb-bar{flex:1;height:5px;background:rgba(27,42,65,.07);border-radius:3px;overflow:hidden}
+.rb-bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.rb-pct{flex:0 0 38px;text-align:right;font-family:monospace;font-size:12px;font-weight:700;color:var(--ink2)}
+
+.rank-rest{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 14px;margin-top:12px;
+  padding-top:12px;border-top:1px dashed var(--line)}
+.rs-item{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:var(--dim)}
+.rs-pct{font-family:monospace;color:var(--mute);font-size:11px}
+.rank-note{font-size:11px;color:var(--mute);margin-top:12px;text-align:center}
+
+/* 分享卡 */
+.share-box{margin-top:8px}
+#shareCanvas{width:100%;max-width:330px;margin:0 auto 16px;display:block;
+  border-radius:16px;box-shadow:0 20px 44px -22px rgba(27,42,65,.7)}
+.share-actions{display:flex;gap:10px;max-width:330px;margin:0 auto}
+.share-actions button{flex:1;padding:13px;border-radius:10px;font-size:13.5px;font-weight:800}
+#btnSave{background:var(--ink);color:var(--paper)}
+#btnAgain{background:rgba(27,42,65,.07);color:var(--ink2)}
+.share-tip{font-size:11px;color:var(--mute);text-align:center;margin-top:12px;line-height:1.7}
+
+/* ---------- 响应式 ---------- */
+@media(min-width:680px){
+  .home-wrap,.q-wrap,.res-wrap{max-width:760px}
+  .hd-grid{grid-template-columns:repeat(5,1fr)}
+  .rank-rest{grid-template-columns:repeat(3,1fr)}
+  .rh-photo img{max-height:440px}
+  .notice-card ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .notice-card li:nth-child(odd){border-bottom:1px dashed var(--line)}
+  .notice-card li:last-child,.notice-card li:nth-last-child(2){border-bottom:none}
+}
+@media(min-width:1024px){
+  .home-wrap,.q-wrap,.res-wrap{max-width:860px}
+  .rh-name{font-size:56px}
+}
+</style>
+</head>
+<body>
+
+<!-- 首页 -->
+<div class="pg on" id="p0">
+  <div class="home-wrap">
+    <div class="home-top">
+      <div class="home-arch">INSTRUMENT SPIRIT · 乐器人格</div>
+      <div class="home-brand">器灵</div>
+      <div class="home-sub">你适合学什么乐器？</div>
+      <div class="home-line"></div>
+      <p class="home-lead">
+        每件乐器都有自己的脾气。<br>
+        不是你挑它，是它认不认你。<br>
+        三十道题，<b>找到那件与你同频的乐器</b>。
+      </p>
+    </div>
+
+    <div class="home-stats">
+      <div><b>30</b><span>道情境题</span></div>
+      <div><b id="instCount">24</b><span>件中西乐器</span></div>
+      <div><b>6</b><span>分钟完成</span></div>
+    </div>
+
+    <button class="btn-start" id="btnStart">开始探索 →</button>
+    <div class="home-hint">凭第一直觉作答 · 答案只在你的设备</div>
+
+    <div class="inst-strip">
+      <div class="inst-strip-t">点击任意乐器，听听它的声音</div>
+      <div class="inst-row" id="homeInsts"></div>
+    </div>
+    <div class="inst-peek" id="instPeek"></div>
+
+    <div class="home-dims">
+      <div class="inst-strip-t">从十个侧面看你</div>
+      <div class="hd-grid" id="homeDims"></div>
+    </div>
+
+    <div class="notice-card">
+      <h4>测试前，先读这几句</h4>
+      <ul>
+        <li><i>1</i><span><b>凭直觉选：</b>不要选"应该选的那个"，选真的像你的</span></li>
+        <li><i>2</i><span><b>别想太久：</b>每题都是生活场景，第一反应最准</span></li>
+        <li><i>3</i><span><b>没有对错：</b>乐器没有高下，只有合不合适</span></li>
+        <li><i>4</i><span><b>本地计算：</b>答案只存在这台设备，不上传</span></li>
+      </ul>
+    </div>
+
+    <div class="history-card">
+      <h4>◷ 我的足迹</h4>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="home-foot">器灵 · 乐器人格测试 · 结果仅保存在你的设备</div>
+  </div>
+</div>
+
+<!-- 答题页 -->
+<div class="pg" id="p1">
+  <div class="q-wrap">
+    <div class="q-head">
+      <div class="q-meta">
+        <span>第 <b id="qNow">01</b> / <span id="qTotal">30</span> 题</span>
+        <span id="qPct">0</span>
+      </div>
+      <div class="q-track"><i id="qBar"></i></div>
+    </div>
+    <div class="q-body">
+      <div class="q-no" id="qTag">QUESTION</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-foot">
+        <button id="btnPrev">← 上一题</button>
+        <button id="btnNext">下一题 →</button>
+      </div>
+      <button class="q-quit" id="btnQuit">先退出</button>
+    </div>
+  </div>
+</div>
+
+<!-- 结果页 -->
+<div class="pg" id="p2">
+  <div class="res-wrap" id="result"></div>
+</div>
+
+<script>
+/* ============================================================
+   器灵 · 你适合学什么乐器
+   数据层：10 维 + 24 件乐器画像 + 30 题
+   ============================================================ */
+
+const DIMS = [
+  {k:'BRI',  n:'音色明暗', en:'TIMBRE',    d:'偏爱清亮穿透，还是低回温厚', lo:'低回温厚', hi:'清亮穿透'},
+  {k:'MEL',  n:'旋律节奏', en:'MELODY',    d:'先抓住一条线，还是先踩住一个点', lo:'节奏点', hi:'旋律线'},
+  {k:'SOLO', n:'独奏合奏', en:'ENSEMBLE',  d:'一个人完成，还是喜欢有人在旁', lo:'合奏', hi:'独奏'},
+  {k:'PRC',  n:'精微程度', en:'PRECISION', d:'对毫厘之差是否较真', lo:'宽松', hi:'较真'},
+  {k:'OUT',  n:'外放内敛', en:'EXPRESS',   d:'把情绪推出去，还是收在里面', lo:'内敛', hi:'外放'},
+  {k:'SYS',  n:'体系规矩', en:'SYSTEM',    d:'愿按教材一级级走，还是自己摸', lo:'自学', hi:'体系'},
+  {k:'EAS',  n:'文化根系', en:'ROOTS',     d:'被东方气韵打动，还是西式结构', lo:'西式', hi:'东方'},
+  {k:'PHY',  n:'身体投入', en:'PHYSIQUE',  d:'手指轻巧，还是全身使力', lo:'轻巧', hi:'全身'},
+  {k:'IMP',  n:'即兴空间', en:'IMPROV',    d:'喜欢照着谱，还是喜欢现场改', lo:'照谱', hi:'即兴'},
+  {k:'SOC',  n:'场景社交', en:'SOCIAL',    d:'为一个人独处，还是为一群人', lo:'独处', hi:'众人'}
+];
+
+/* 24 件乐器。vec 顺序 = DIMS 顺序，0-100 */
+const INSTR = [
+  /* ========== 西洋 16 ========== */
+  { k:'piano', n:'钢琴', en:'PIANO', fam:'键盘', reg:'w', icon:'🎹', hot:1,
+    vec:[56,60,82,88,58,98,8,36,30,44],
+    img:'inst-assets/img/piano.webp', snd:'acoustic_grand_piano',
+    voice:'八十八个键，就是我全部的世界。',
+    desc:'你适合一件能自己撑起整首曲子的乐器。钢琴不要求你依赖谁——左手右手十根手指各管一摊，和声、旋律、低音全在你一个人身上。它也是最讲理的一件：投入多少，回报多少，从不说谎。',
+    why:'你做事要看得见结构，喜欢把复杂的东西拆成清晰的层次。钢琴正是这样，一个音一个音垒起来，最后长成一座建筑。',
+    start:'先认清中央 C 与八度关系，右手五指原位练一个月，再碰左手。头一个月别急着弹曲子，手型比旋律重要。',
+    cost:'电钢 3–5 千可起步，能戴耳机不扰邻；真钢还要考虑调律和空间。',
+    tags:['能坐得住','喜欢结构','追求扎实'],
+    watch:'别一上手就奔着《梦中的婚礼》，手型塌了后期改比重新学还慢。' },
+
+  { k:'guitar', n:'民谣吉他', en:'ACOUSTIC GUITAR', fam:'弹拨', reg:'w', icon:'🎸', hot:2,
+    vec:[52,58,34,52,80,26,10,52,88,96],
+    img:'inst-assets/img/guitar.webp', snd:'acoustic_guitar_steel',
+    voice:'六根弦，走到哪儿都能开口唱。',
+    desc:'你要一件随时能拿出来的东西。吉他的好处不只在声音，而在它能立刻把你从一个人变成一群人——围过来的人不用懂乐理，有和弦就够了。',
+    why:'你有表达欲，也需要观众。吉他正好是那种一人一琴就能开唱的乐器，社交成本极低。',
+    start:'C、G、Am、F 四个和弦先啃下来，这足够弹几百首歌。F 是新手第一道坎，按不住多半是姿势问题，不是手残。',
+    cost:'千元级面单够用，百元合板也能练手。',
+    tags:['爱唱','要社交','想快出成果'],
+    watch:'别买三百块以下的"练习琴"，弦距高到能割手，八成会劝退你。' },
+
+  { k:'violin', n:'小提琴', en:'VIOLIN', fam:'弓弦', reg:'w', icon:'🎻', hot:3,
+    vec:[98,94,92,98,78,90,10,86,18,38],
+    img:'inst-assets/img/violin.webp', snd:'violin',
+    voice:'没有品格替我兜底，每个音都得自己找。',
+    desc:'你身上有股不认输的劲儿。小提琴最难的地方在于，它不像钢琴按下去就是准的，音高全靠手指在空中定位。头三个月的声音会很难听，能熬过这段的人不多。',
+    why:'你对"准"有执念，也接受长期投入。小提琴用最长的阵痛期，换最像人声的一副嗓子。',
+    start:'空弦慢拉二十分钟，把弓走直，比拉曲子重要十倍。找个老师，别自学——姿势错了后期改比重学还难。',
+    cost:'入门琴 1–2 千，加陪练课第一年投入不小。',
+    tags:['能忍','要好听','肯长期'],
+    watch:'头半年像锯木头很正常，别拿自己和学了三年的人比。' },
+
+  { k:'drums', n:'架子鼓', en:'DRUMS', fam:'打击', reg:'w', icon:'🥁', hot:4,
+    vec:[48,4,16,44,88,36,6,96,54,74],
+    img:'inst-assets/img/drums.webp', snd:'synth_drum',
+    voice:'我不唱旋律，我管心跳。',
+    desc:'你的身体比脑子先反应。架子鼓是全场最"动物性"的一件——四肢各干一件事，打的是节奏，出的是情绪。敲下去那一下的爽，别的乐器给不了。',
+    why:'你需要一个出口。你不是没情绪，只是不爱用说的。鼓能让话变成声音，而且很大声。',
+    start:'先练单跳和双跳，节拍器开到 60，一格一格数。四肢分离是最大的坎，急不来。',
+    cost:'电子鼓 3 千起可静音，真鼓要考虑隔音和邻居。',
+    tags:['身体先动','情绪要出口','不怕吵'],
+    watch:'住楼房别买真鼓，一次投诉就能让你放弃。先上电子鼓。' },
+
+  { k:'sax', n:'萨克斯', en:'SAXOPHONE', fam:'木管', reg:'w', icon:'🎷', hot:5,
+    vec:[74,80,70,68,96,58,10,60,90,88],
+    img:'inst-assets/img/sax.webp', snd:'alto_sax',
+    voice:'我一开口，就是夜里那条街。',
+    desc:'你有种不遮掩的浪漫。萨克斯是很少见的那种"越放越对"的乐器——它不怕你用力，就怕你拘着。吹得好的人，声音是有体温的。',
+    why:'你表达欲强，又不喜欢太规矩的东西。萨克斯正好卡在有技术门槛和能自由发挥之间。',
+    start:'先练长音，一口气稳住二十秒。再练吐音和气口连接——气不够，音就飘。',
+    cost:'入门中音萨克斯 3–6 千，哨片是持续消耗。',
+    tags:['外放','浪漫','爱即兴'],
+    watch:'哨片别一次买一盒，先试两三种硬度，找到吹着不费劲的那款。' },
+
+  { k:'flute', n:'长笛', en:'FLUTE', fam:'木管', reg:'w', icon:'🪈', hot:6,
+    vec:[88,84,68,84,60,72,12,54,54,60],
+    img:'inst-assets/img/flute.webp', snd:'flute',
+    voice:'一口气，走成一条线。',
+    desc:'你喜欢干净的东西。长笛的音色几乎没有杂质，全靠一口气息撑出来——它不是按下就响，而是吹对了才响。这件事让它带着一点清冷的傲气。',
+    why:'你做事讲究分寸和纯度，不喜欢糊。长笛的门槛就在这份讲究上。',
+    start:'先学腹式呼吸，再学把气吹进吹口。很多人卡半个月，只是因为气吹偏了。',
+    cost:'入门笛 1.5–3 千；长笛穿透力强，注意练习场地。',
+    tags:['爱干净','气息稳','不张扬'],
+    watch:'头几次吹不出声很常见，别用力猛吹，越猛越没声。' },
+
+  { k:'cello', n:'大提琴', en:'CELLO', fam:'弓弦', reg:'w', icon:'🎼', hot:7,
+    vec:[26,86,66,88,56,82,14,80,38,54],
+    img:'inst-assets/img/cello.webp', snd:'cello',
+    voice:'我离地面最近，所以我最懂沉。',
+    desc:'你的情绪是往内走的。大提琴的音域和人声最接近，低一点，慢一点，什么都说得清楚。它不抢，可一响，整个屋子都会安静下来。',
+    why:'你不喜欢嚷嚷，却希望被真正听见。大提琴给的就是这种不必大声的存在感。',
+    start:'坐姿和弓法是根本。先学把弓毛贴住弦（不是压下去），拉出饱满不发抖的长音。',
+    cost:'入门琴 3 千起，体积大，要考虑搬运。',
+    tags:['内敛','有厚度','能沉住'],
+    watch:'琴比人高，通勤是真实成本。先确认你能接受背着它出门。' },
+
+  { k:'ukulele', n:'尤克里里', en:'UKULELE', fam:'弹拨', reg:'w', icon:'🎵', hot:8,
+    vec:[84,42,30,28,70,20,8,26,84,94],
+    img:'inst-assets/img/ukulele.webp', snd:'acoustic_guitar_nylon',
+    voice:'四根弦，一辈子也弹不腻的好心情。',
+    desc:'你不打算为一件乐器吃苦。这没什么不对——尤克里里就是为快乐而生的。尼龙弦按着不疼，一个下午能弹出完整的歌，成就感来得特别快。',
+    why:'你要的是陪伴，不是修行。尤克里里最擅长把普通的一天变成有点甜的一天。',
+    start:'四个和弦（C、Am、F、G7）就能弹唱大量歌。第一周先让手指记住位置，别急着扫弦。',
+    cost:'百元级即可，是 24 件里门槛最低的。',
+    tags:['怕疼','要轻松','爱分享'],
+    watch:'它确实简单，但想弹得好听，右手节奏比左手和弦更值得练。' },
+
+  { k:'bass', n:'贝斯', en:'BASS', fam:'弹拨', reg:'w', icon:'🎶', hot:9,
+    vec:[18,14,24,64,24,68,18,58,86,66],
+    img:'inst-assets/img/bass.webp', snd:'electric_bass_finger',
+    voice:'你听不见我，可我一停下你就会觉得空。',
+    desc:'你是那种不站中间、但少了就不行的人。贝斯整场都在铺底，很少有人夸它，可一旦它停，所有人立刻站不稳。',
+    why:'你不争台前，但清楚自己在撑什么。贝斯是给懂配合的人准备的。',
+    start:'先练根音走向和节拍稳定。贝斯最忌抢拍——宁可少一个音，不能早半拍。',
+    cost:'入门贝斯 1.5–3 千，还要配音箱或声卡。',
+    tags:['不爱抢','稳','懂配合'],
+    watch:'低音在小喇叭上几乎听不见，练琴时别只用手机外放判断好坏。' },
+
+  { k:'clarinet', n:'单簧管', en:'CLARINET', fam:'木管', reg:'w', icon:'🎵', hot:10,
+    vec:[76,78,62,86,58,88,10,56,48,50],
+    img:'inst-assets/img/clarinet.webp', snd:'clarinet',
+    voice:'从最低到最高，我什么都能说。',
+    desc:'你的音域很宽——既能低声细语，也能突然拔高。单簧管是木管里跨度最大的一件，低音区醇厚、高音区锐利，中间还有一段只有它发得出的喉音。',
+    why:'你不喜欢被归类。单簧管的魅力就在于它不守着一个音区，前后能差出两个性格。',
+    start:'先练口型（嘴的密封），再练长音。哨片和卡箍位置差一点，音色就垮。',
+    cost:'入门 2–4 千，哨片是持续消耗。',
+    tags:['多面','能屈能伸','不怕基本功'],
+    watch:'换季时木管容易裂，注意保湿，别放在暖气边。' },
+
+  { k:'trumpet', n:'小号', en:'TRUMPET', fam:'铜管', reg:'w', icon:'🎺', hot:11,
+    vec:[95,78,74,84,96,74,6,78,64,82],
+    img:'inst-assets/img/trumpet.webp', snd:'trumpet',
+    voice:'我一响，前面的人都会回头。',
+    desc:'你要的不是伴奏，是宣告。小号是全团最亮的那束光——音量天生压人一头，吹得好叫嘹亮，吹不好就是吵。这份必须准的压力，正是它的门槛。',
+    why:'你有想被看见的冲动，也愿意为此下笨功夫。小号不给你含混的余地，成与不成一听便知。',
+    start:'先练唇振（不装号嘴也能振响），再上号嘴。高音别硬憋，越用力越上不去。',
+    cost:'入门 1.5–3 千；练习音量极大，务必考虑场地。',
+    tags:['要存在感','有力气','不怕直白'],
+    watch:'邻居问题和鼓一样真实。可以在琴行租练习室，或加弱音器。' },
+
+  { k:'accordion', n:'手风琴', en:'ACCORDION', fam:'键盘', reg:'w', icon:'🪗', hot:12,
+    vec:[58,50,38,62,82,44,58,80,60,78],
+    img:'inst-assets/img/accordion.webp', snd:'accordion',
+    voice:'我一拉一收，就是一场小型的聚会。',
+    desc:'你身上有种旧时代的热情。手风琴左手管贝斯和和弦、右手管旋律，中间还要管风箱的呼吸——它是少见的全身都要参与的键盘乐器。',
+    why:'你喜欢热闹，也不怕复杂。手风琴一个人就能演出一支乐队的效果，走到哪儿都是场子。',
+    start:'先练风箱的均匀（这是灵魂），再练右手。左手贝斯键排列特殊，需要单独记。',
+    cost:'入门 3–6 千，重量不轻，要考虑体力。',
+    tags:['热情','能扛','爱热闹'],
+    watch:'琴身十公斤上下，练久了肩背会酸。买之前先试试重量。' },
+
+  { k:'harp', n:'竖琴', en:'HARP', fam:'弹拨', reg:'w', icon:'🎵', hot:13,
+    vec:[84,92,86,84,44,88,20,34,10,26],
+    img:'inst-assets/img/harp.webp', snd:'orchestral_harp',
+    voice:'我不是被弹响的，我是被水流过的。',
+    desc:'你身上有种不着急的气质。竖琴的声音是流出来的，不是敲出来的——它没有品格，全靠手指拨弦，一个音落下会慢慢散开。',
+    why:'你追求的是质感而不是效率。竖琴给不了你快感，却能给你一种别处没有的澄净。',
+    start:'先练手指的独立和放松，再学踏板的换音。手型一旦僵，声音立刻发木。',
+    cost:'入门级也要万元以上，是 24 件里投入最高的。',
+    tags:['不着急','要质感','气质派'],
+    watch:'预算不足可以先学"竖琴入门课"用琴行的琴，别急着买。' },
+
+  { k:'harmonica', n:'口琴', en:'HARMONICA', fam:'簧片', reg:'w', icon:'🎵', hot:14,
+    vec:[70,70,64,60,64,36,10,20,86,66],
+    img:'inst-assets/img/harmonica.webp', snd:'harmonica',
+    voice:'口袋里的一小片天空。',
+    desc:'你要的是随时能吹的自由。口琴小到可以塞进裤袋，等车的五分钟就能吹两句。它看起来最简单，可要把单音吹干净，控制力一点不少。',
+    why:'你不喜欢被条件束缚。口琴几乎是零门槛起步，却也能陪你走很深。',
+    start:'先练单孔含法，把"含三孔只吹出一孔"练稳，这是分水岭。再学压音。',
+    cost:'一两百就能起步，专业级也不过几百。',
+    tags:['随处可用','低调','自足'],
+    watch:'别用肥皂洗手后再吹，簧片怕水；吹完记得甩干晾放。' },
+
+  { k:'oboe', n:'双簧管', en:'OBOE', fam:'木管', reg:'w', icon:'🎵', hot:15,
+    vec:[68,88,58,98,52,94,14,50,30,34],
+    img:'inst-assets/img/oboe.webp', snd:'oboe',
+    voice:'我的声音有点疼，但那才是真的。',
+    desc:'你身上有种不修饰的诚实。双簧管是乐队里最"难伺候"的乐器之一——双簧片对气息和口型极挑剔，但它一响，所有人都会知道那是它。',
+    why:'你在意的是准确表达，不是讨喜。双簧管的音色带一点鼻音和痛感，正好说得出复杂的事。',
+    start:'先学自己做哨片或学会挑哨片（这是半个技术活），再练长音。',
+    cost:'入门 1–2 万，哨片要自己修，是 24 件里最费心的。',
+    tags:['较真','诚实','不迁就'],
+    watch:'"双簧管难"不是传说。做好前两年声音不稳的心理准备。' },
+
+  { k:'marimba', n:'马林巴', en:'MARIMBA', fam:'打击', reg:'w', icon:'🎵', hot:16,
+    vec:[52,72,72,86,70,78,18,72,46,66],
+    img:'inst-assets/img/marimba.webp', snd:'marimba',
+    voice:'我敲的不是鼓，是一条会跳的旋律。',
+    desc:'你介于节奏和旋律之间。马林巴用琴槌敲出有音高的声音，暖、圆、带木头的呼吸感。它既要打击的力度，又要旋律的准确——两头都要。',
+    why:'你既有身体感，也舍不下旋律。马林巴是很少见的能同时满足这两种欲望的乐器。',
+    start:'先练四槌持法（或先双槌打旋律），再练滚奏。力度均匀比速度重要。',
+    cost:'入门 5 千起，体积大；也可先用练习键盘。',
+    tags:['节奏旋律都要','温暖','有力'],
+    watch:'价格和体积是硬门槛，可以先在乐团或学校练，不必自己买。' },
+
+  /* ========== 民族 8 ========== */
+  { k:'guzheng', n:'古筝', en:'GUZHENG', fam:'弹拨', reg:'c', icon:'🎼', hot:17,
+    vec:[80,88,68,78,74,80,96,54,50,78],
+    img:'inst-assets/img/guzheng.webp', snd:'koto',
+    voice:'二十一根弦，一刮就是一片山水。',
+    desc:'你要的是一开口就有画面的乐器。古筝的五声音阶天生顺耳，右手一刮能出瀑布般的效果，左手按滑揉能哭能笑。它是民族乐器里最"出效果"的一件。',
+    why:'你被东方气韵打动，又不愿牺牲表现力。古筝在"好听"这件事上几乎不给人为难。',
+    start:'先练勾托抹托的基本指法，再学左手按音。摇指是古筝的灵魂，得单独下功夫。',
+    cost:'入门 2–4 千，21 弦标准型够用到业余十级。',
+    tags:['东方','要画面','出效果快'],
+    watch:'琴长一米六，先量好家里放琴的位置和搬运路线。' },
+
+  { k:'erhu', n:'二胡', en:'ERHU', fam:'弓弦', reg:'c', icon:'🎻', hot:18,
+    vec:[44,98,88,98,96,44,98,58,72,52],
+    img:'inst-assets/img/erhu.webp', snd:'violin',
+    voice:'两根弦，学人说话，也学人哭。',
+    desc:'你心里有很深的情绪，却不擅长直说。二胡只有两根弦，没有指板，音准全凭耳朵和手感——正因为难，它才那么像人声，能哭能诉。',
+    why:'你想说的话，往往说不出口。二胡替你说，而且说得比语言更准。',
+    start:'先练长弓与分弓，把弓拉直拉平。音准靠耳，前期最好有老师纠手型。',
+    cost:'入门 1 千上下，携带极方便，一个琴盒就够。',
+    tags:['情绪深','像人声','便携'],
+    watch:'"二胡拉断腰"说的是运弓，前三个月手臂会酸，正常。' },
+
+  { k:'dizi', n:'笛子', en:'DIZI', fam:'吹管', reg:'c', icon:'🎵', hot:19,
+    vec:[94,86,64,74,74,58,94,54,68,72],
+    img:'inst-assets/img/dizi.webp', snd:'shakuhachi',
+    voice:'一节竹子，吹出整个旷野。',
+    desc:'你身上有股明朗劲儿。笛子的声音亮、透、有穿透力，一根竹管就能把整个场子撑起来。它上手比想象中快，但吹得好听很考气息。',
+    why:'你喜欢直接、清亮的表达方式。笛子不绕弯子，一开口就是天光。',
+    start:'先练口风（气流角度），再练"超吹"上高音。笛膜贴不好，音色全废。',
+    cost:'入门 100–300 元，是最便宜的民族乐器之一。',
+    tags:['明朗','直接','便宜好上手'],
+    watch:'笛膜是消耗品，学会自己贴，别每次都跑琴行。' },
+
+  { k:'guqin', n:'古琴', en:'GUQIN', fam:'弹拨', reg:'c', icon:'🎼', hot:20,
+    vec:[26,78,94,86,30,88,98,38,64,24],
+    img:'inst-assets/img/guqin.webp', snd:'koto',
+    voice:'七根弦，声音小到只有自己听得见。',
+    desc:'你要的不是表演，是独处。古琴的音量小得惊人——它本来就不是为舞台造的，是给一个人在书房里弹给自己听的。这份"不表演"，正是它的骨气。',
+    why:'你享受向内沉潜，也不喜欢被打扰。古琴是 24 件里最不社交的一件，也最养人。',
+    start:'先学右手基本指法（抹、挑、勾、剔），再学左手的吟猱。减字谱要单独认。',
+    cost:'入门 2–5 千，好琴上万；音量小，不用担心扰邻。',
+    tags:['独处','极静','不表演'],
+    watch:'别用"能不能弹给谁听"衡量它。古琴的听众首先是你自己。' },
+
+  { k:'pipa', n:'琵琶', en:'PIPA', fam:'弹拨', reg:'c', icon:'🎼', hot:21,
+    vec:[94,90,66,96,94,80,96,58,44,80],
+    img:'inst-assets/img/pipa.webp', snd:'shamisen',
+    voice:'我抱着它，像抱着一整个江湖。',
+    desc:'你有种凌厉的美感。琵琶的技法在民族乐器里最繁复——轮指、扫弦、推拉、泛音，一手能出千军万马，也能细到一根线的颤。',
+    why:'你要的不是温和的陪伴，是有力量、有技术含量的表达。琵琶正合这种"硬功夫"。',
+    start:'先练弹挑的基本功，每天几百下。轮指是琵琶的命门，得练很久才匀。',
+    cost:'入门 1–2 千，专业演奏级上万。',
+    tags:['有力量','技术流','江湖气'],
+    watch:'琵琶横抱，姿势别扭，前期肩膀和手腕容易紧，注意放松。' },
+
+  { k:'xiao', n:'箫', en:'XIAO', fam:'吹管', reg:'c', icon:'🎵', hot:22,
+    vec:[20,80,90,82,26,72,98,44,72,30],
+    img:'inst-assets/img/xiao.webp', snd:'pan_flute',
+    voice:'我不吹给别人听，我吹给夜听。',
+    desc:'你的气质是往下沉的。箫竖着吹，声音低、虚、带气声，像有人在很远的地方叹气。它不适合热闹的场合，但一个人吹的时候，时间会变慢。',
+    why:'你不喜欢被围观，也不需要掌声。箫给的是那种"一个人也很好"的安定感。',
+    start:'先练气息的细长（不是用力），再学指法。箫口比笛子难含，要有耐心。',
+    cost:'入门 200–600 元，比笛子稍贵，也更挑气息。',
+    tags:['沉静','夜型','不讨好'],
+    watch:'箫很吃气息，肺活量小的人前期会觉得憋，正常，练一个月就顺了。' },
+
+  { k:'sheng', n:'笙', en:'SHENG', fam:'吹管', reg:'c', icon:'🎵', hot:23,
+    vec:[64,72,44,76,60,84,96,68,46,54],
+    img:'inst-assets/img/sheng.webp', snd:'harmonica',
+    voice:'我一个人，就吹得出一整个和声。',
+    desc:'你是那种"能自己搭起一个完整世界"的人。笙是中国少见的能吹和声的管乐器，一根管子配一个簧，十个指头按住不同的音，一吹就是一片。',
+    why:'你不满足于单线条，喜欢让事情有厚度。笙天生就是多声的。',
+    start:'先练气息稳定与按孔密封，再学传统和音。笙的簧片娇气，怕摔怕潮。',
+    cost:'入门 1–3 千，簧片维修需找师傅。',
+    tags:['能搭结构','有厚度','和声感'],
+    watch:'笙在民乐团里位置很稳，想进乐团的话它是稀缺项。' },
+
+  { k:'yangqin', n:'扬琴', en:'YANGQIN', fam:'击弦', reg:'c', icon:'🎵', hot:24,
+    vec:[76,66,56,90,72,86,94,72,44,72],
+    img:'inst-assets/img/yangqin.webp', snd:'xylophone',
+    voice:'我拿两根竹签，敲出一整片雨。',
+    desc:'你介于秩序和灵动之间。扬琴用两支琴竹敲弦，音粒清楚、颗粒感强，既能打旋律又能垫和声——在民乐团里它常被叫作"小钢琴"。',
+    why:'你既要清晰的结构，又要能跑动的灵动。扬琴正好两头都占。',
+    start:'先练单音与轮竹，再学双手分工。力度控制是它最吃功夫的地方。',
+    cost:'入门 2–4 千，体积较大，需要一张稳的琴架。',
+    tags:['颗粒感','两头都要','乐团常客'],
+    watch:'琴弦多、调音费时。买个调音器，学会自己调，能省很多事。' }
+];
+
+const QUESTIONS = [
+  /* 1 音色 */
+  { q:'深夜一个人，你最想听到的是哪种声音？',
+    opts:[
+      { t:'一条慢慢走远的旋律，像有人在远处哼歌', w:{MEL:2,BRI:1,SOC:-1,PHY:-1} },
+      { t:'低频的轰鸣，像整座城市在呼吸', w:{BRI:-2,MEL:-2,PHY:2,SOC:1} },
+      { t:'清脆的敲击，一下一下，颗粒分明', w:{BRI:2,MEL:-1,PRC:2,PHY:1} },
+      { t:'几乎没有声音，只有房间本身的安静', w:{BRI:-1,MEL:1,OUT:-2,SOC:-2} } ] },
+
+  /* 2 身体的劲 */
+  { q:'你身上更接近哪一种「力气」？',
+    opts:[
+      { t:'手指的巧劲，做细活', w:{PHY:-2,PRC:2,MEL:1,OUT:-1} },
+      { t:'整个人的力气，得使出来才痛快', w:{PHY:2,OUT:2,MEL:-1,SOC:1} },
+      { t:'一口气能撑很久的那种耐力', w:{PHY:-1,MEL:2,EAS:1,SOLO:1} },
+      { t:'手指的弹性，能灵活跑动', w:{PHY:-1,PRC:2,EAS:-1,MEL:1} } ] },
+
+  /* 3 场合 */
+  { q:'你更想在哪一种场合演奏？',
+    opts:[
+      { t:'一群人的舞台，灯光打在中间', w:{OUT:2,SOC:2,SOLO:1,PHY:1} },
+      { t:'几个人的小房间，谁都不用鼓掌', w:{OUT:-1,SOC:-1,SOLO:1,MEL:1} },
+      { t:'和一群人合奏，我是其中一部分', w:{SOLO:-2,SOC:1,SYS:1,MEL:-1} },
+      { t:'只有我自己，门关着', w:{SOC:-2,SOLO:2,OUT:-2,BRI:-1} } ] },
+
+  /* 4 练琴方式 */
+  { q:'如果只能练十五分钟，你会做什么？',
+    opts:[
+      { t:'音阶，一遍一遍，直到每个音都干净', w:{SYS:2,PRC:2,MEL:1,OUT:-1} },
+      { t:'随便弹，想到什么弹什么', w:{IMP:2,SYS:-2,MEL:1,OUT:1} },
+      { t:'磨那一句我一直过不去的地方', w:{PRC:2,SYS:1,PHY:-1,MEL:1} },
+      { t:'把昨天学会的那段顺一遍，确认没忘', w:{SYS:1,IMP:-1,SOC:1,OUT:-1} } ] },
+
+  /* 5 听音乐先注意 */
+  { q:'听一段音乐，你最先注意到什么？',
+    opts:[
+      { t:'一条主旋律，能跟着哼出来', w:{MEL:2,BRI:1,SOLO:1,EAS:-1} },
+      { t:'鼓点和低音，身体先跟着动', w:{MEL:-2,PHY:2,BRI:-1,SOC:1} },
+      { t:'音色本身，亮还是暗、干还是湿', w:{BRI:2,PRC:1,OUT:-1,IMP:-1} },
+      { t:'它有没有把我带到某个画面里', w:{EAS:2,MEL:1,OUT:1,PRC:-1} } ] },
+
+  /* 6 最怕什么 */
+  { q:'学一件乐器，你最怕遇到什么？',
+    opts:[
+      { t:'练了半年还是难听，看不到进步', w:{PRC:2,SYS:1,OUT:1,EAS:-1} },
+      { t:'规矩太多，只能照着谱子来', w:{SYS:-2,IMP:2,PRC:-1,OUT:1} },
+      { t:'一个人练太孤单，没人陪', w:{SOLO:-2,SOC:2,OUT:1,MEL:-1} },
+      { t:'学的人太少，找不到老师', w:{SYS:1,EAS:2,SOC:1,IMP:-1} } ] },
+
+  /* 7 练琴状态 */
+  { q:'你练琴的时候，通常是？',
+    opts:[
+      { t:'严格按计划，今天练哪儿心里有数', w:{SYS:2,PRC:1,IMP:-2,PHY:-1} },
+      { t:'本来只想弹十分钟，一抬头两小时过去了', w:{IMP:1,OUT:1,MEL:1,SYS:-1} },
+      { t:'练一会儿就想停，做点别的再回来', w:{SYS:-1,PRC:-2,IMP:1,PHY:1} },
+      { t:'反复磨同一个地方，磨顺了才肯走', w:{PRC:2,SYS:1,OUT:-1,IMP:-1} } ] },
+
+  /* 8 表演欲 */
+  { q:'如果要给朋友表演，你会选？',
+    opts:[
+      { t:'一首大家都熟的，能一起唱', w:{SOC:2,IMP:1,MEL:1,OUT:1} },
+      { t:'一首很技术、能看出功夫的', w:{PRC:2,OUT:1,SOC:1,SYS:1} },
+      { t:'一首安静到几乎听不见的', w:{OUT:-2,BRI:-1,SOC:-1,MEL:1} },
+      { t:'我大概不会主动表演', w:{OUT:-2,SOC:-2,SOLO:2,PRC:-1} } ] },
+
+  /* 9 画面 */
+  { q:'下面哪种画面最让你心动？',
+    opts:[
+      { t:'雨打芭蕉，声音一颗一颗落下来', w:{EAS:2,BRI:1,MEL:1,PRC:1} },
+      { t:'乐队排练室，线缆和鼓架堆满地', w:{EAS:-2,PHY:2,SOC:2,MEL:-1} },
+      { t:'一个人在小酒馆角落，唱自己的歌', w:{IMP:2,SOC:1,OUT:1,EAS:-1} },
+      { t:'音乐厅里，一束光追着一件乐器', w:{SOLO:2,PRC:1,OUT:1,EAS:-1} } ] },
+
+  /* 10 他人评价 */
+  { q:'别人形容你，更可能是？',
+    opts:[
+      { t:'话不多，但一开口挺准', w:{OUT:-2,PRC:1,EAS:1,SOC:-1} },
+      { t:'热闹，哪儿有我哪儿有声', w:{OUT:2,SOC:2,PHY:1,BRI:1} },
+      { t:'情绪都在心里转，很少说出来', w:{OUT:-2,EAS:1,MEL:1,SOC:-1} },
+      { t:'有点较真，容不得糊', w:{PRC:2,SYS:1,OUT:1,SOC:-1} } ] },
+
+  /* 12 新曲子 */
+  { q:'拿到一首新曲子，你通常？',
+    opts:[
+      { t:'先找谱，一个音一个音抠下来', w:{SYS:2,PRC:1,IMP:-2,EAS:1} },
+      { t:'跟着听几遍，凭感觉摸出来', w:{IMP:2,SYS:-1,MEL:1,EAS:-1} },
+      { t:'先看结构，几段、怎么走', w:{SYS:1,PRC:1,IMP:-1,EAS:-2} },
+      { t:'先不管，改一改，看能不能变成我的', w:{IMP:2,SYS:-2,OUT:2,EAS:1} } ] },
+
+  /* 13 手指 */
+  { q:'你的手，更擅长？',
+    opts:[
+      { t:'快速、均匀、重复，不累', w:{PRC:2,PHY:1,MEL:-1,SYS:1} },
+      { t:'控制力度，轻重有层次', w:{PRC:2,OUT:1,MEL:1,PHY:-1} },
+      { t:'张开、够到很远的地方', w:{PHY:2,SOLO:1,MEL:1,PRC:-1} },
+      { t:'两只手各干各的，谁也别管谁', w:{PRC:2,SYS:1,PHY:-1,MEL:-1} } ] },
+
+  /* 14 练什么 */
+  { q:'你更喜欢练？',
+    opts:[
+      { t:'长音、慢弓，一个音磨半天', w:{OUT:-2,PRC:1,SOLO:1,MEL:2} },
+      { t:'音阶跑动，越跑越快', w:{PRC:2,SYS:1,MEL:1,OUT:1} },
+      { t:'节奏型，反复打同一个型，很稳', w:{MEL:-2,PHY:2,SYS:1,PRC:1} },
+      { t:'即兴，每次都不一样', w:{IMP:2,SYS:-2,OUT:2,PRC:-1} } ] },
+
+  /* 15 乐器拟人 */
+  { q:'如果乐器能代表一个人，你希望它是？',
+    opts:[
+      { t:'一把很沉的木椅，坐上去就安静', w:{BRI:-1,OUT:-2,EAS:1,PRC:1} },
+      { t:'一道很快的光，来不及看清', w:{OUT:2,BRI:2,PRC:2,PHY:1} },
+      { t:'一条河，一直在流，不吵', w:{BRI:-1,MEL:2,OUT:-1,SOLO:1} },
+      { t:'一面鼓，一敲所有人都动', w:{PHY:2,SOC:2,MEL:-2,BRI:1} } ] },
+
+  /* 17 枯燥耐受 */
+  { q:'你会为了「好听」忍受多少枯燥？',
+    opts:[
+      { t:'很久，好听值得', w:{PRC:2,SYS:2,OUT:-1,MEL:1} },
+      { t:'不久，我更想快点能弹', w:{SYS:-2,SOC:1,IMP:1,PRC:-2} },
+      { t:'看情况，有好听的进展就熬得住', w:{SYS:1,OUT:1,MEL:1,PRC:1} },
+      { t:'枯燥的部分我能自己玩出花样', w:{IMP:2,SYS:-1,OUT:1,PHY:1} } ] },
+
+  /* 18 群像 */
+  { q:'一群人里，你常是？',
+    opts:[
+      { t:'起头那个，把气氛带起来', w:{OUT:2,SOC:2,SOLO:1,PHY:1} },
+      { t:'中间那个，谁也少不了我', w:{SOLO:-2,SOC:1,MEL:-1,SYS:1} },
+      { t:'角落那个，听着更多', w:{OUT:-1,SOC:-1,MEL:2,PRC:1} },
+      { t:'最后那个，负责收尾', w:{OUT:-1,SOC:1,SYS:2,PRC:1} } ] },
+
+  /* 19 音区 */
+  { q:'你偏好的音区是？',
+    opts:[
+      { t:'高，越亮越好，能穿出去', w:{BRI:2,OUT:1,PHY:1,MEL:1} },
+      { t:'低，越沉越好，能垫住', w:{BRI:-2,SOLO:-1,PHY:1,MEL:-1} },
+      { t:'中，人说起来最舒服的那一段', w:{BRI:0,MEL:2,EAS:1,OUT:-1} },
+      { t:'能上下跑，从最低到最高', w:{BRI:1,PRC:2,MEL:1,IMP:1} } ] },
+
+  /* 20 被录下来 */
+  { q:'如果演奏被录下来发到网上，你会？',
+    opts:[
+      { t:'挺好，让别人看见', w:{OUT:2,SOC:2,IMP:1,PRC:-1} },
+      { t:'有点不好意思，但还行', w:{OUT:0,SOC:0,PRC:1,SYS:1} },
+      { t:'不太想，那是给自己的', w:{OUT:-2,SOC:-2,SOLO:2,EAS:1} },
+      { t:'无所谓，反正没人听得出好坏', w:{OUT:-1,SOC:-1,PRC:-2,IMP:1} } ] },
+
+  /* 21 面对新乐器 */
+  { q:'面对一件全新的乐器，你先？',
+    opts:[
+      { t:'找老师，按教材一级一级来', w:{SYS:2,EAS:1,PRC:1,IMP:-2} },
+      { t:'自己先摸，摸会了再说', w:{SYS:-2,IMP:2,PHY:1,OUT:1} },
+      { t:'先看别人怎么玩，找感觉', w:{SYS:0,IMP:1,SOC:1,MEL:1} },
+      { t:'先搞清它的原理和结构', w:{SYS:1,PRC:2,IMP:-1,EAS:1} } ] },
+
+  /* 22 难以接受 */
+  { q:'你觉得最难接受的是？',
+    opts:[
+      { t:'声音出不来，被别的乐器盖住', w:{OUT:2,BRI:2,PHY:1,SOLO:1} },
+      { t:'必须和别人配合，不能自由', w:{SOLO:2,SYS:-1,IMP:2,OUT:1} },
+      { t:'音准不稳，自己听着难受', w:{PRC:2,BRI:1,SYS:1,OUT:-1} },
+      { t:'学的人太多，到处都是', w:{EAS:1,SOC:-1,PRC:-1,SOLO:1} } ] },
+
+  /* 23 停下脚步的声音 */
+  { q:'什么样的声音会让你停下脚步？',
+    opts:[
+      { t:'很亮的、能劈开空气的那种', w:{BRI:2,OUT:1,PHY:1,MEL:1} },
+      { t:'很低的、像从地底下传上来的', w:{BRI:-2,MEL:-1,PHY:1,SOLO:1} },
+      { t:'很细的、一根线一样的', w:{PRC:2,MEL:2,BRI:1,OUT:-1} },
+      { t:'很密的、一层一层叠起来的', w:{PRC:1,EAS:1,SYS:2,SOLO:-1} } ] },
+
+  /* 24 对着什么练 */
+  { q:'你更愿意练习时对着？',
+    opts:[
+      { t:'对着镜子，看姿势对不对', w:{SYS:1,PRC:2,PHY:1,OUT:-1} },
+      { t:'对着录音，反复听哪里不对', w:{PRC:2,SYS:1,OUT:-1,SOLO:1} },
+      { t:'对着人，看他们的反应', w:{SOC:2,OUT:2,IMP:1,PRC:-1} },
+      { t:'不对着谁，自己舒服就行', w:{SOC:-1,OUT:-2,IMP:2,PRC:-1} } ] },
+
+  /* 25 乐器带来什么 */
+  { q:'你希望乐器给你带来？',
+    opts:[
+      { t:'一门拿得出手的本事', w:{PRC:2,SYS:2,SOC:1,IMP:-1} },
+      { t:'一个能随时躲进去的地方', w:{SOC:-2,SOLO:2,OUT:-2,MEL:1} },
+      { t:'一群同好', w:{SOC:2,SOLO:-2,OUT:1,PHY:1} },
+      { t:'一种表达自己的方式', w:{OUT:2,IMP:2,MEL:1,PRC:-1} } ] },
+
+  /* 26 最先试什么 */
+  { q:'上手一件新乐器，你最想先试？',
+    opts:[
+      { t:'它能发出多大的声音', w:{PHY:2,OUT:2,BRI:2,MEL:-1} },
+      { t:'它最快能多快', w:{PRC:2,MEL:1,PHY:1,SYS:1} },
+      { t:'它最轻能多轻', w:{BRI:-1,OUT:-2,PRC:2,MEL:1} },
+      { t:'它能玩出多少种花样', w:{IMP:2,EAS:1,OUT:1,PHY:1} } ] },
+
+  /* 27 被谁听见 */
+  { q:'你更想被谁听见？',
+    opts:[
+      { t:'很多人，越多越好', w:{SOC:2,OUT:2,IMP:1,PHY:1} },
+      { t:'几个懂的人', w:{SOC:0,PRC:2,SYS:1,SOLO:1} },
+      { t:'一个人，那个最重要的人', w:{OUT:1,SOC:-1,EAS:2,MEL:1} },
+      { t:'我自己，就够', w:{SOC:-2,SOLO:2,OUT:-2,BRI:-1} } ] },
+
+  /* 28 乐器的性格 */
+  { q:'如果乐器有性格，你希望它像？',
+    opts:[
+      { t:'一个有分寸的长者，话不多但准', w:{OUT:-2,PRC:2,EAS:2,SYS:1} },
+      { t:'一个热烈的年轻人，藏不住事', w:{OUT:2,PHY:2,SOC:1,BRI:1} },
+      { t:'一个安静的朋友，一直在', w:{OUT:-1,SOC:-1,MEL:2,BRI:-1} },
+      { t:'一个手艺很好的匠人，专做一件事', w:{PRC:2,SYS:2,SOLO:1,EAS:1} } ] },
+
+  /* 29 气息感 */
+  { q:'你更偏好哪一种呼吸方式？',
+    opts:[
+      { t:'一口气拉得很长，慢慢放完', w:{PHY:-1,MEL:2,BRI:-1,OUT:-1} },
+      { t:'短促有力，一下是一下', w:{PHY:2,MEL:-2,OUT:1,PRC:1} },
+      { t:'不停地换，跟着节奏走', w:{MEL:-1,PHY:1,SOC:1,SYS:1} },
+      { t:'憋住，然后突然放出来', w:{OUT:2,BRI:2,PHY:1,PRC:-1} } ] },
+
+  /* 30 最后的取舍 */
+  { q:'如果只能留一样，你更舍不得放弃？',
+    opts:[
+      { t:'技术的精进', w:{PRC:2,SYS:2,MEL:1,OUT:-1} },
+      { t:'现场的自由', w:{IMP:2,OUT:2,SYS:-2,EAS:-1} },
+      { t:'一个人时的安静', w:{SOC:-2,SOLO:2,OUT:-2,EAS:2} },
+      { t:'和别人合在一起的痛快', w:{SOLO:-2,SOC:2,PHY:2,EAS:-2} } ] },
+
+  /* 31 身体投入强度 */
+  { q:'你希望演奏时，身体参与到什么程度？',
+    opts:[
+      { t:'只用手指，几乎不动身体，安静地做完', w:{PHY:-2,PRC:2,OUT:-2,SOC:-1} },
+      { t:'手臂要用力，弓要走得满，能出汗', w:{PHY:2,OUT:2,MEL:2,SOC:-1} },
+      { t:'全身都动，脚也要踩，越热闹越好', w:{PHY:2,OUT:2,SOC:2,MEL:-2} },
+      { t:'只动气息和嘴，身体其余部分放松', w:{PHY:-1,MEL:1,SOLO:1,EAS:1} } ] },
+
+  /* 32 亮与暗 */
+  { q:'如果声音有颜色，你要哪一种？',
+    opts:[
+      { t:'近乎白光的亮，能穿透整个厅', w:{BRI:2,OUT:2,PRC:1,SOC:1} },
+      { t:'深褐到近乎黑，沉在底下', w:{BRI:-2,OUT:-1,SOLO:1,EAS:1} },
+      { t:'暖黄，中间那种，不刺也不闷', w:{BRI:0,MEL:2,SOC:1,OUT:1} },
+      { t:'冷银，薄薄一层，有点距离', w:{BRI:1,PRC:2,OUT:-1,SOLO:1} } ] }
+];
+/* 五组分类，仅用于结果页展示 */
+const MACROS = [
+  { k:'str', n:'弦上', en:'STRINGS', ks:['violin','cello','bass','harp','guitar','ukulele','guzheng','erhu','pipa','guqin','yangqin'] },
+  { k:'wind', n:'气声', en:'WINDS', ks:['sax','flute','clarinet','oboe','trumpet','harmonica','dizi','xiao','sheng'] },
+  { k:'keys', n:'键与击', en:'KEYS', ks:['piano','accordion','marimba','drums'] }
+];
+/* ============================================================
+   器灵 · 匹配算法 v2
+   核心思想：不比较绝对分数，比较「相对位置」。
+   1) 用户 raw 分 → 在「随机作答基线分布」中的百分位（0-100）
+   2) 乐器向量 → 在「24 件乐器分布」中的百分位（0-100）
+   3) 两个百分位向量做加权欧氏距离
+   这样无论题库权重尺度如何，两边都落在可比的坐标系里。
+   ============================================================ */
+
+/* ---------- 1. raw 计分 ---------- */
+function rawScores(answers){
+  const raw = {};
+  DIMS.forEach(d => { raw[d.k] = 0; });
+  QUESTIONS.forEach((q, i) => {
+    const a = answers[i];
+    if (a < 0 || !q.opts[a]) return;
+    const w = q.opts[a].w || {};
+    Object.keys(w).forEach(k => { if (k in raw) raw[k] += w[k]; });
+  });
+  return raw;
+}
+
+/* ---------- 2. 随机基线分布（模块加载时算一次） ----------
+   用固定种子模拟随机作答，得到每维 raw 的均值与标准差，
+   再把用户分转成 z 值 → 映射到 0-100。 */
+const BASE = (function buildBase(){
+  let seed = 20261129;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+
+  const N = 4000;
+  const samples = {};
+  DIMS.forEach(d => { samples[d.k] = []; });
+
+  for (let t = 0; t < N; t++){
+    const raw = {};
+    DIMS.forEach(d => { raw[d.k] = 0; });
+    QUESTIONS.forEach(q => {
+      const o = q.opts[Math.floor(rnd() * q.opts.length)];
+      const w = o.w || {};
+      Object.keys(w).forEach(k => { if (k in raw) raw[k] += w[k]; });
+    });
+    DIMS.forEach(d => samples[d.k].push(raw[d.k]));
+  }
+
+  const stat = {};
+  DIMS.forEach(d => {
+    const arr = samples[d.k].slice().sort((a, b) => a - b);
+    const m = arr.reduce((a, b) => a + b, 0) / arr.length;
+    const sd = Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / arr.length) || 1;
+    stat[d.k] = { sorted: arr, mean: m, sd };
+  });
+  return stat;
+})();
+
+/* raw → 百分位（0-100），用随机基线做参照 */
+function rawToPct(raw){
+  return DIMS.map(d => {
+    const { sorted } = BASE[d.k];
+    const v = raw[d.k];
+    // 二分查找插入位置
+    let lo = 0, hi = sorted.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (sorted[mid] < v) lo = mid + 1; else hi = mid;
+    }
+    return Math.round((lo / sorted.length) * 100);
+  });
+}
+
+/* ---------- 3. 乐器向量 → 百分位 ----------
+   每维在 24 件乐器中的排名百分位。 */
+const INST_PCT = (function(){
+  return INSTR.map(inst => {
+    return DIMS.map((d, i) => {
+      const vals = INSTR.map(x => x.vec[i]);
+      const v = inst.vec[i];
+      const below = vals.filter(x => x < v).length;
+      const equal = vals.filter(x => x === v).length;
+      return Math.round(((below + equal / 2) / vals.length) * 100);
+    });
+  });
+})();
+
+/* ---------- 4. 匹配 ---------- */
+/* 维度权重：按该维在 24 件乐器中的实际离散度自动定权。
+   离散度越大，说明这个维度越能区分乐器，权重越高。 */
+const DIM_W = (function(){
+  const w = {};
+  DIMS.forEach((d, i) => {
+    const vals = INSTR.map(x => x.vec[i]);
+    const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / vals.length);
+    // 归一化到 0.7~1.3
+    w[d.k] = 0.7 + Math.min(1, sd / 30) * 0.6;
+  });
+  return w;
+})();
+
+/* 校准偏移：离线算一次，让 24 件乐器在随机作答下命中率接近均匀 */
+const CALIB = (function(){
+  const bias = {};
+  INSTR.forEach(x => { bias[x.k] = 0; });
+  // 用固定种子随机作答，统计每件作为 Top1 的次数
+  let seed = 777;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  const counts = {};
+  INSTR.forEach(x => { counts[x.k] = 0; });
+  const N = 3000;
+
+  for (let t = 0; t < N; t++){
+    const a = QUESTIONS.map(q => Math.floor(rnd() * q.opts.length));
+    const raw = {};
+    DIMS.forEach(d => { raw[d.k] = 0; });
+    QUESTIONS.forEach((q, i) => {
+      const o = q.opts[a[i]]; const w = o.w || {};
+      Object.keys(w).forEach(k => { if (k in raw) raw[k] += w[k]; });
+    });
+    const up = rawToPct(raw);
+    let best = null, bd = 1e9;
+    INSTR.forEach((inst, idx) => {
+      const ip = INST_PCT[idx];
+      let d2 = 0, ws = 0;
+      for (let i = 0; i < ip.length; i++){
+        const w = DIM_W[DIMS[i].k] || 1;
+        d2 += w * (up[i] - ip[i]) ** 2; ws += w;
+      }
+      const dist = Math.sqrt(d2 / ws);
+      if (dist < bd) { bd = dist; best = inst.k; }
+    });
+    if (best) counts[best]++;
+  }
+
+  // 目标：均匀 1/24；缺的加负偏置（更容易被选中），多的加正偏置
+  const target = N / INSTR.length;
+  INSTR.forEach(x => {
+    const c = counts[x.k] || 0;
+    // 偏置范围 -4 ~ +4
+    bias[x.k] = Math.max(-4, Math.min(4, (c - target) / target * 2.2));
+  });
+  return bias;
+})();
+
+function matchAll(vec){
+  const up = vec;   // 已是百分位
+  const res = INSTR.map((inst, idx) => {
+    const ip = INST_PCT[idx];
+    let d2 = 0, wsum = 0;
+    for (let i = 0; i < ip.length; i++){
+      const w = DIM_W[DIMS[i].k] || 1;
+      d2 += w * (up[i] - ip[i]) ** 2;
+      wsum += w;
+    }
+    let dist = Math.sqrt(d2 / wsum);
+    dist += (CALIB[inst.k] || 0);      // 校准偏移
+    return { inst, dist };
+  });
+  res.sort((a, b) => a.dist - b.dist);
+  return res;
+}
+
+/* ---------- 5. 匹配度百分比 ---------- */
+function toPercent(list){
+  const out = list.map(x => ({ ...x }));
+  // 距离 → 百分比：距离 0 得 97，距离 45 得 52
+  out.forEach(x => {
+    const pct = 97 - (x.dist / 100) * 92;   // 距离 0→97, 100→5
+    x.pct = Math.round(Math.max(48, Math.min(97, pct)));
+  });
+  // 保序
+  for (let i = 1; i < out.length; i++){
+    if (out[i].pct >= out[i - 1].pct) out[i].pct = out[i - 1].pct - 1;
+    if (out[i].pct < 38) out[i].pct = 38;
+  }
+  out[0].pct = Math.max(78, out[0].pct);
+  return out;
+}
+
+/* ---------- 6. 共鸣值 ---------- */
+function resonance(list){
+  const gap = list[1].dist - list[0].dist;
+  const iden = Math.min(1, gap / 12);
+  return Math.round(76 + iden * 21);
+}
+
+/* ---------- 7. 主流程 ---------- */
+function computeResult(answers){
+  const raw = rawScores(answers);
+  const vec = rawToPct(raw);           // 用户百分位向量
+  const ranked = toPercent(matchAll(vec));
+  const dimStats = DIMS.map((d, i) => ({ ...d, v: vec[i], raw: raw[d.k] }))
+                       .sort((a, b) => b.v - a.v);
+
+  return {
+    vec,
+    raw,
+    ranked,
+    top: ranked[0].inst,
+    topPct: ranked[0].pct,
+    runnerUp: ranked[1],
+    resonance: resonance(ranked),
+    strongDims: dimStats.slice(0, 3),
+    weakDims: dimStats.slice(-2),
+    dimStats
+  };
+}
+/* ============================================================
+   器灵 · 渲染层
+   ============================================================ */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  // 24 件乐器横向滚动橱窗
+  const row = $('#homeInsts');
+  if (row){
+    row.innerHTML = INSTR.map((x, i) => `
+      <div class="hi-card" data-k="${x.k}">
+        <div class="hi-photo"><img ${i < 6 ? `src="${x.img}"` : `data-src="${x.img}"`} alt="${x.n}" loading="lazy" decoding="async"></div>
+        <div class="hi-name">${x.n}</div>
+      </div>`).join('');
+    $$('#homeInsts .hi-card').forEach(c => {
+      c.onclick = () => {
+        const inst = INSTR.find(i => i.k === c.dataset.k);
+        if (inst) selectHome(inst);
+      };
+    });
+  }
+
+  // 10 维预览
+  const dims = $('#homeDims');
+  if (dims) dims.innerHTML = DIMS.map(d => `
+    <div class="hd-item"><b>${d.n}</b><span>${d.en}</span></div>`).join('');
+
+  const cnt = $('#instCount');
+  if (cnt) cnt.textContent = INSTR.length;
+}
+
+function selectHome(inst){
+  // 首页预览：点乐器看简介
+  const box = $('#instPeek');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="pk-inner">
+      <div class="pk-photo"><img src="${inst.img}" alt="${inst.n}"></div>
+      <div class="pk-body">
+        <div class="pk-reg">${inst.reg === 'c' ? '民族乐器' : '西洋乐器'} · ${inst.fam}</div>
+        <h3>${inst.n}</h3>
+        <div class="pk-en">${inst.en}</div>
+        <p>${inst.desc}</p>
+        <button class="pk-play" data-snd="${inst.snd}">▶ 试听一小段</button>
+      </div>
+    </div>`;
+  box.classList.add('on');
+  const btn = box.querySelector('.pk-play');
+  if (btn) btn.onclick = () => playInst(inst.snd, btn);
+}
+
+/* ---------- 答题页 ---------- */
+let QIDX = 0;
+const ANSWERS = new Array(QUESTIONS.length).fill(-1);
+let autoTimer = null;
+
+function renderQuestion(){
+  const q = QUESTIONS[QIDX];
+  $('#qNow').textContent = String(QIDX + 1).padStart(2, '0');
+  $('#qTotal').textContent = QUESTIONS.length;
+  $('#qText').textContent = q.q;
+
+  const box = $('#qOpts');
+  box.innerHTML = q.opts.map((o, i) => `
+    <button class="opt${ANSWERS[QIDX] === i ? ' sel' : ''}" data-i="${i}">
+      <span class="ok">${'ABCD'[i]}</span>
+      <span class="ot">${o.t}</span>
+      <span class="ck">✓</span>
+    </button>`).join('');
+
+  $$('#qOpts .opt').forEach(b => {
+    b.onclick = () => pickOption(+b.dataset.i);
+  });
+
+  const pct = Math.round((QIDX / QUESTIONS.length) * 100);
+  $('#qBar').style.width = pct + '%';
+  $('#qPct').textContent = pct;
+  $('#btnPrev').disabled = QIDX === 0;
+
+  const last = QIDX === QUESTIONS.length - 1;
+  $('#btnNext').textContent = last ? '看看我的乐器 →' : '下一题 →';
+  $('#btnNext').classList.toggle('ready', ANSWERS[QIDX] >= 0);
+  $('#btnNext').classList.toggle('submit', last);
+  window.scrollTo(0, 0);
+}
+
+function pickOption(i){
+  ANSWERS[QIDX] = i;
+  $$('#qOpts .opt').forEach((b, j) => b.classList.toggle('sel', j === i));
+  $('#btnNext').classList.add('ready');
+  // 自动前进
+  if (autoTimer) clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    if (QIDX < QUESTIONS.length - 1) { QIDX++; renderQuestion(); }
+    else finish();
+  }, 340);
+}
+
+function goNext(){
+  if (ANSWERS[QIDX] < 0) return;
+  if (autoTimer) clearTimeout(autoTimer);
+  if (QIDX < QUESTIONS.length - 1) { QIDX++; renderQuestion(); }
+  else finish();
+}
+function goPrev(){
+  if (autoTimer) clearTimeout(autoTimer);
+  if (QIDX > 0) { QIDX--; renderQuestion(); }
+}
+
+/* ---------- 结果页 ---------- */
+let RESULT = null;
+
+function finish(){
+  RESULT = computeResult(ANSWERS);
+  $('#result').innerHTML = renderResult(RESULT);
+  showPage('p2');
+  window.scrollTo(0, 0);
+  bindResultEvents();
+  drawShareCard();
+  // 历史记录
+  saveHistory(RESULT);
+}
+
+function renderResult(R){
+  const t = R.top;
+  const region = t.reg === 'c' ? '民族乐器' : '西洋乐器';
+
+  // 10 维雷达数据
+  const radar = radarSVG(R);
+
+  // 匹配榜
+  const board = R.ranked.slice(0, 6).map((x, i) => `
+    <li>
+      <span class="rb-no">${String(i + 1).padStart(2, '0')}</span>
+      <span class="rb-name">${x.inst.n}</span>
+      <span class="rb-reg">${x.inst.reg === 'c' ? '民' : '西'}</span>
+      <span class="rb-bar"><i style="width:${x.pct}%"></i></span>
+      <span class="rb-pct">${x.pct}%</span>
+    </li>`).join('');
+
+  // 其余 18 件
+  const rest = R.ranked.slice(6).map(x => `
+    <div class="rs-item">
+      <span class="rs-name">${x.inst.n}</span>
+      <span class="rs-pct">${x.pct}%</span>
+    </div>`).join('');
+
+  // 维度条
+  const dimBars = R.dimStats.map(d => {
+    const pos = d.v;   // 0-100 百分位
+    return `<div class="db-row">
+      <span class="db-n">${d.n}</span>
+      <span class="db-track"><i style="left:${pos}%"></i></span>
+      <span class="db-v">${Math.round(pos)}</span>
+    </div>`;
+  }).join('');
+
+  return `
+  <!-- 结果主卡 -->
+  <section class="res-hero">
+    <div class="rh-inner">
+      <div class="rh-kicker">✦ 器灵 · 你的乐器画像</div>
+      <div class="rh-region">${region} · ${t.fam} · NO.${String(INSTR.indexOf(t) + 1).padStart(2, '0')}</div>
+      <h1 class="rh-name">${t.n}</h1>
+      <div class="rh-en">${t.en}</div>
+      <p class="rh-voice">「${t.voice}」</p>
+      <div class="rh-photo">
+        <img src="${t.img}" alt="${t.n}">
+        <button class="rh-play" id="btnPlayMain">▶ 试听这件乐器</button>
+      </div>
+      <div class="rh-score">
+        <div class="rhs-num">${R.topPct}<span>%</span></div>
+        <div class="rhs-label">灵魂契合度</div>
+        <div class="rhs-reso">共鸣值 ${R.resonance}%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 为什么是它 -->
+  <section class="sec">
+    <div class="sec-k">WHY THIS ONE</div>
+    <h2>为什么是${t.n}</h2>
+    <p class="lead">${t.desc}</p>
+    <div class="why-box">
+      <div class="why-t">它和你的相似之处</div>
+      <p>${t.why}</p>
+    </div>
+    <div class="tags">${t.tags.map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="dim-list">${dimBars}</div>
+  </section>
+
+  <!-- 十维画像 -->
+  <section class="sec">
+    <div class="sec-k">YOUR PROFILE</div>
+    <h2>你的十个侧面</h2>
+    <div class="radar-wrap">${radar}</div>
+    <p class="radar-note">外侧是你的倾向，内侧是${t.n}的画像。两者越贴合，说明这件乐器越像你。</p>
+    <div class="strong-weak">
+      <div class="sw-col">
+        <div class="sw-t">最突出的三面</div>
+        ${R.strongDims.map(d => `<div class="sw-item"><b>${d.n}</b><span>${d.hi}</span></div>`).join('')}
+      </div>
+      <div class="sw-col">
+        <div class="sw-t">相对安静的两面</div>
+        ${R.weakDims.map(d => `<div class="sw-item"><b>${d.n}</b><span>${d.lo}</span></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- 怎么开始 -->
+  <section class="sec">
+    <div class="sec-k">HOW TO START</div>
+    <h2>如果你真要学</h2>
+    <div class="start-box">
+      <div class="sb-item"><b>第一步</b><p>${t.start}</p></div>
+      <div class="sb-item"><b>大概要花</b><p>${t.cost}</p></div>
+      <div class="sb-item"><b>提前知道</b><p>${t.watch}</p></div>
+    </div>
+  </section>
+
+  <!-- 匹配榜 -->
+  <section class="sec">
+    <div class="sec-k">FULL RANKING</div>
+    <h2>24 件乐器的完整匹配</h2>
+    <ul class="rank-board">${board}</ul>
+    <div class="rank-rest">${rest}</div>
+    <p class="rank-note">西＝西洋乐器　民＝民族乐器</p>
+  </section>
+
+  <!-- 分享卡 -->
+  <section class="sec">
+    <div class="sec-k">SHARE</div>
+    <h2>带走你的乐器名片</h2>
+    <div class="share-box">
+      <canvas id="shareCanvas" width="720" height="1080"></canvas>
+      <div class="share-actions">
+        <button id="btnSave">保存名片</button>
+        <button id="btnAgain">再测一次</button>
+      </div>
+      <p class="share-tip">保存后可以分享给朋友，看看谁和你是同一件乐器。</p>
+    </div>
+  </section>
+
+  <!-- 指南 -->
+  <section class="sec">
+    <div class="sec-k">MORE</div>
+    <h2>想了解更多乐器</h2>
+    <p class="lead">24 件乐器各有脾性。如果你的第二、第三名也在榜上，不妨都试听一下——有时候真正适合你的，是排在第三的那件。</p>
+  </section>
+  `;
+}
+
+function radarSVG(R){
+  const n = DIMS.length;
+  const cx = 180, cy = 175, R0 = 118;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+
+  const pts = (vals) => vals.map((v, i) => {
+    const r = R0 * Math.max(0.06, v / 100);
+    return [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
+  });
+
+  const userPts = pts(R.vec);
+  const topIdx = INSTR.indexOf(R.top);
+  const instPts = pts(DIMS.map((d, i) => {
+    const vals = INSTR.map(x => x.vec[i]);
+    const v = R.top.vec[i];
+    const below = vals.filter(x => x < v).length;
+    return (below / vals.length) * 100;
+  }));
+
+  const poly = p => p.map(x => x.join(',')).join(' ');
+  const grid = [0.25, 0.5, 0.75, 1].map(k => {
+    const p = DIMS.map((_, i) => {
+      const r = R0 * k;
+      return [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r].join(',');
+    }).join(' ');
+    return `<polygon points="${p}" fill="none" stroke="rgba(27,42,65,.12)" stroke-width="1"/>`;
+  }).join('');
+
+  const axes = DIMS.map((d, i) => {
+    const x = cx + Math.cos(ang(i)) * R0, y = cy + Math.sin(ang(i)) * R0;
+    const lx = cx + Math.cos(ang(i)) * (R0 + 26), ly = cy + Math.sin(ang(i)) * (R0 + 26);
+    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(27,42,65,.10)"/>
+      <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11" fill="#6B6455" font-weight="700">${d.n}</text>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 360 380" class="radar-svg">
+    ${grid}${axes}
+    <polygon points="${poly(instPts)}" fill="rgba(168,68,58,.14)" stroke="#A8443A" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <polygon points="${poly(userPts)}" fill="rgba(46,90,120,.18)" stroke="#2E5A78" stroke-width="2"/>
+    ${userPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#2E5A78"/>`).join('')}
+    <g transform="translate(14,352)">
+      <rect x="0" y="-8" width="12" height="12" fill="rgba(46,90,120,.18)" stroke="#2E5A78" stroke-width="2"/>
+      <text x="18" y="2" font-size="11" fill="#4A5262" font-weight="700">你</text>
+      <rect x="62" y="-8" width="12" height="12" fill="rgba(168,68,58,.14)" stroke="#A8443A" stroke-dasharray="3 2"/>
+      <text x="80" y="2" font-size="11" fill="#4A5262" font-weight="700">${R.top.n}</text>
+    </g>
+  </svg>`;
+}
+
+function bindResultEvents(){
+  const b1 = $('#btnPlayMain');
+  if (b1) b1.onclick = () => playInst(RESULT.top.snd, b1);
+  const save = $('#btnSave');
+  if (save) save.onclick = saveCard;
+  const again = $('#btnAgain');
+  if (again) again.onclick = restart;
+}
+
+function restart(){
+  QIDX = 0;
+  ANSWERS.fill(-1);
+  showPage('p0');
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 页面切换 ---------- */
+function showPage(id){
+  $$('.pg').forEach(p => p.classList.toggle('on', p.id === id));
+}
+/* ============================================================
+   器灵 · 音频与分享卡
+   音频：用 5 个音高采样在客户端合成一小段旋律（Web Audio / Audio 元素）
+   ============================================================ */
+
+/* ---------- 音频播放 ---------- */
+const SND_NOTES = ['C4', 'E4', 'G4', 'A4', 'C5'];
+const SND_PATH = 'inst-assets/snd/';
+const sndCache = {};
+let curAudio = null;
+
+function sndURL(gm, note){
+  return SND_PATH + gm + '_' + note + '.mp3';
+}
+
+function preloadNote(gm, note){
+  const key = gm + '_' + note;
+  if (sndCache[key]) return;
+  const a = new Audio();
+  a.src = sndURL(gm, note);
+  a.preload = 'auto';
+  sndCache[key] = a;
+}
+
+/* 播放一小段：5 个音依次弹，形成一句短旋律 */
+function playInst(gm, btn){
+  if (!gm) return;
+  // 停掉上一个
+  stopAll();
+
+  if (btn){
+    btn.classList.add('playing');
+    btn.textContent = '♪ 正在播放…';
+  }
+
+  const seq = [0, 1, 2, 1, 3, 4];       // 音序：CEGEGAC
+  let i = 0;
+
+  const playNext = () => {
+    if (i >= seq.length){
+      if (btn){
+        btn.classList.remove('playing');
+        btn.textContent = btn.dataset.orig || '▶ 试听一小段';
+      }
+      return;
+    }
+    const note = SND_NOTES[seq[i]];
+    preloadNote(gm, note);
+    const a = sndCache[gm + '_' + note];
+    try {
+      a.currentTime = 0;
+      a.volume = 0.9;
+      a.play().catch(() => {});
+    } catch (e) {}
+    i++;
+    setTimeout(playNext, 380);
+  };
+
+  if (btn && !btn.dataset.orig) btn.dataset.orig = '▶ 试听一小段';
+  playNext();
+}
+
+function stopAll(){
+  Object.values(sndCache).forEach(a => {
+    try { a.pause(); a.currentTime = 0; } catch (e) {}
+  });
+}
+
+/* ---------- 分享卡 ---------- */
+function drawShareCard(){
+  const cv = $('#shareCanvas');
+  if (!cv || !RESULT) return;
+  const W = cv.width, H = cv.height;
+  const g = cv.getContext('2d');
+
+  const paper = '#F6F1E7', ink = '#1B2A41', red = '#A8443A', sub = '#8B8271';
+  const t = RESULT.top;
+
+  g.fillStyle = ink;
+  g.fillRect(0, 0, W, H);
+
+  // 顶部渐变
+  const grad = g.createLinearGradient(0, 0, W * 0.6, H);
+  grad.addColorStop(0, 'rgba(168,68,58,.20)');
+  grad.addColorStop(0.5, 'rgba(168,68,58,.04)');
+  grad.addColorStop(1, 'rgba(27,42,65,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+
+  const M = 54;
+
+  // 品牌行
+  g.fillStyle = 'rgba(246,241,231,.66)';
+  g.font = '800 17px "Microsoft YaHei",sans-serif';
+  g.textAlign = 'left';
+  g.fillText('✦ 器灵 · INSTRUMENT SPIRIT', M, 64);
+
+  g.textAlign = 'right';
+  g.fillStyle = 'rgba(246,241,231,.5)';
+  g.font = '700 15px monospace';
+  g.fillText('NO.' + String(INSTR.indexOf(t) + 1).padStart(2, '0'), W - M, 64);
+
+  // 乐器名
+  g.textAlign = 'left';
+  g.fillStyle = paper;
+  g.font = '900 62px "Microsoft YaHei",sans-serif';
+  g.fillText(t.n, M, 152);
+
+  g.fillStyle = 'rgba(246,241,231,.5)';
+  g.font = '800 18px sans-serif';
+  g.fillText(t.en, M, 184);
+
+  g.fillStyle = '#D9BBA6';
+  g.font = '700 17px "Microsoft YaHei",sans-serif';
+  g.fillText((t.reg === 'c' ? '民族乐器' : '西洋乐器') + ' · ' + t.fam, M, 214);
+
+  // 图片：绘到画布（需要图片已加载）
+  drawImageToCanvas(g, t.img, M, 236, W - M * 2, 268, () => drawShareCard());
+
+  // 引文
+  g.fillStyle = 'rgba(246,241,231,.9)';
+  g.font = 'italic 22px "Microsoft YaHei",sans-serif';
+  g.fillText('「' + t.voice + '」', M, 556);
+
+  // 契合度
+  g.fillStyle = 'rgba(246,241,231,.5)';
+  g.font = '700 17px "Microsoft YaHei",sans-serif';
+  g.fillText('灵魂契合度', M, 606);
+
+  g.fillStyle = paper;
+  g.font = '900 68px "Microsoft YaHei",sans-serif';
+  g.fillText(RESULT.topPct + '%', M, 670);
+
+  g.fillStyle = 'rgba(168,68,58,.9)';
+  g.font = '700 20px "Microsoft YaHei",sans-serif';
+  g.fillText('共鸣值 ' + RESULT.resonance + '%', M + 190, 656);
+
+  // 三条最突出
+  g.fillStyle = 'rgba(246,241,231,.5)';
+  g.font = '700 16px "Microsoft YaHei",sans-serif';
+  g.fillText('你最突出的三面', M, 714);
+
+  g.fillStyle = paper;
+  g.font = '800 19px "Microsoft YaHei",sans-serif';
+  const strong = RESULT.strongDims.map(d => d.n).join(' · ');
+  g.fillText(strong, M, 744);
+
+  // 其他候选
+  g.fillStyle = 'rgba(246,241,231,.45)';
+  g.font = '700 15px "Microsoft YaHei",sans-serif';
+  g.fillText('也很接近你的', M, 792);
+
+  g.font = '700 17px "Microsoft YaHei",sans-serif';
+  g.fillStyle = 'rgba(246,241,231,.8)';
+  const others = RESULT.ranked.slice(1, 4).map(x => x.inst.n + ' ' + x.pct + '%').join('　');
+  g.fillText(others, M, 822);
+
+  // 页脚
+  g.fillStyle = 'rgba(246,241,231,.35)';
+  g.font = '700 15px "Microsoft YaHei",sans-serif';
+  g.textAlign = 'center';
+  g.fillText('你适合学什么乐器 · 器灵测试', W / 2, H - 44);
+  g.textAlign = 'left';
+}
+
+function drawImageToCanvas(g, src, x, y, w, h, onLoad){
+  const img = new Image();
+  img.onload = () => {
+    // 按图片比例决定区域：竖图窄一些、横图占满，避免大片留白
+    const aspect = img.width / img.height;
+    let rw, rh;
+    if (aspect < 0.85){          // 竖图：限高，宽度自适应（放宽到 78% 画布宽）
+      rh = h;
+      rw = Math.min(w * 0.78, h * aspect);
+    } else {                      // 方图/横图：占满宽
+      rw = w;
+      rh = Math.min(h, w / aspect);
+    }
+    const rx = x + (w - rw) / 2;
+    const ry = y + (h - rh) / 2;
+
+    g.save();
+    g.beginPath();
+    g.roundRect(rx, ry, rw, rh, 16);
+    g.clip();
+    const bg = g.createLinearGradient(rx, ry, rx, ry + rh);
+    bg.addColorStop(0, '#EDE8DD');
+    bg.addColorStop(1, '#DCD5C6');
+    g.fillStyle = bg;
+    g.fillRect(rx, ry, rw, rh);
+    g.drawImage(img, rx, ry, rw, rh);
+    g.restore();
+    g.strokeStyle = 'rgba(246,241,231,.22)';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.roundRect(rx, ry, rw, rh, 16);
+    g.stroke();
+  };
+  img.onerror = () => {};
+  img.src = src;
+}
+
+function saveCard(){
+  const cv = $('#shareCanvas');
+  if (!cv) return;
+  try {
+    const a = document.createElement('a');
+    a.download = '器灵-' + RESULT.top.n + '.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
+  } catch (e) {
+    alert('保存失败，可以长按图片保存');
+  }
+}
+
+/* ---------- 历史记录 ---------- */
+const HIST_KEY = 'inst_history_v1';
+
+function saveHistory(R){
+  try {
+    const arr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+    arr.unshift({
+      k: R.top.k,
+      n: R.top.n,
+      pct: R.topPct,
+      t: Date.now()
+    });
+    localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 10)));
+    renderHistory();
+  } catch (e) {}
+}
+
+function renderHistory(){
+  const box = $('#historyList');
+  if (!box) return;
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch (e) {}
+  if (!arr.length){
+    box.innerHTML = '<div class="hist-empty">还没有记录。完成一次测试后，结果会留在这台设备上。</div>';
+    return;
+  }
+  box.innerHTML = arr.map(x => {
+    const d = new Date(x.t);
+    const ds = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    return `<div class="hist-item">
+      <span class="hi-n">${x.n}</span>
+      <span class="hi-p">${x.pct}%</span>
+      <span class="hi-t">${ds}</span>
+    </div>`;
+  }).join('');
+}
+</script>
+<script>
+/* ============================================================
+   器灵 · 启动
+   ============================================================ */
+
+(function boot(){
+  renderHome();
+  renderQuestion();
+  renderHistory();
+
+  const start = document.getElementById('btnStart');
+  if (start) start.onclick = () => {
+    QIDX = 0;
+    ANSWERS.fill(-1);
+    renderQuestion();
+    showPage('p1');
+    window.scrollTo(0, 0);
+  };
+
+  const start2 = document.getElementById('btnStart2');
+  if (start2) start2.onclick = () => {
+    QIDX = 0; ANSWERS.fill(-1); renderQuestion(); showPage('p1');
+  };
+
+  const prev = document.getElementById('btnPrev');
+  if (prev) prev.onclick = goPrev;
+
+  const next = document.getElementById('btnNext');
+  if (next) next.onclick = goNext;
+
+  const quit = document.getElementById('btnQuit');
+  if (quit) quit.onclick = () => {
+    if (confirm('要先退出吗？当前的作答不会保存。')) {
+      showPage('p0');
+      window.scrollTo(0, 0);
+    }
+  };
+
+  // 键盘
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('p1').classList.contains('on')) return;
+    const k = e.key.toUpperCase();
+    if (['A', 'B', 'C', 'D'].includes(k)) {
+      const i = 'ABCD'.indexOf(k);
+      if (QUESTIONS[QIDX].opts[i]) pickOption(i);
+    } else if (e.key === 'ArrowRight') {
+      goNext();
+    } else if (e.key === 'ArrowLeft') {
+      goPrev();
+    }
+  });
+
+  // 首页乐器图懒加载：只加载视口附近的，其余滚动到再取
+  const imgs = [...document.querySelectorAll('#homeInsts img')];
+  const loadImg = img => {
+    if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { loadImg(en.target); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '300px' });
+    imgs.forEach(i => { if (i.dataset.src) io.observe(i); });
+  } else {
+    imgs.forEach(loadImg);
+  }
+})();
+</script>
+</body>
+</html>
