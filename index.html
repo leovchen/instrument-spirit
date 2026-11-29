@@ -1908,8 +1908,9 @@ function playInst(gm, btn){
     if (pr && pr.catch) pr.catch(() => { finish(); });
   } catch (e) { finish(); }
 
-  // 兜底：万一 onended 不触发，7 秒后强制复位
-  playTimer = setTimeout(finish, 7000);
+  // 兜底：按音频实际时长动态设置（音频 2～10 秒不等），再多留 1 秒余量
+  const dur = (typeof a.duration === 'number' && isFinite(a.duration) && a.duration > 0) ? a.duration : 10;
+  playTimer = setTimeout(finish, (dur + 1) * 1000);
 }
 
 function drawShareCard(){
