@@ -437,6 +437,23 @@ a{color:inherit;text-decoration:none}
     <button class="btn-start" id="btnStart">开始探索 →</button>
     <div class="home-hint">凭第一直觉作答 · 答案只在你的设备</div>
 
+    <div class="inst-strip">
+      <div class="inst-strip-t">先认识这 24 件乐器</div>
+      <div class="inst-row" id="instRow"></div>
+      <div class="inst-peek" id="instPeek">
+        <div class="pk-inner">
+          <div class="pk-photo"><img id="pkImg" src="" alt=""></div>
+          <div class="pk-body">
+            <div class="pk-reg" id="pkReg"></div>
+            <h3 id="pkName"></h3>
+            <div class="pk-en" id="pkEn"></div>
+            <p id="pkDesc"></p>
+            <button class="pk-play" id="pkPlay"><span class="pl-ic">▶</span> 试听音色</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="home-dims">
       <div class="inst-strip-t">从十个侧面看你</div>
       <div class="hd-grid" id="homeDims"></div>
@@ -1439,6 +1456,47 @@ function renderHome(){
   // 每题按 6 秒估算
   const mins = $('#minutesCount');
   if (mins) mins.textContent = Math.max(1, Math.round(QUESTIONS.length * 6 / 60));
+
+  renderStrip();
+}
+
+/* ---------- 首页乐器橱窗（横滑卡片 + 点选预览，图片懒加载） ---------- */
+/* 缩略图路径：inst-assets/img/x.webp → inst-assets/thumb/x.webp（体积约 1/7） */
+function thumbURL(img){
+  return typeof img === 'string' ? img.replace('/img/', '/thumb/') : '';
+}
+
+function renderStrip(){
+  const row = $('#instRow');
+  if (!row) return;
+  row.innerHTML = INSTR.map(x => `
+    <div class="hi-card" data-k="${x.k}">
+      <div class="hi-photo"><img src="${thumbURL(x.img)}" alt="${x.n}" loading="lazy" decoding="async"></div>
+      <div class="hi-name">${x.n}</div>
+    </div>`).join('');
+  $$('#instRow .hi-card').forEach(card => {
+    card.onclick = () => showPeek(card.dataset.k);
+  });
+}
+
+function showPeek(k){
+  const x = INSTR.find(y => y.k === k);
+  if (!x) return;
+  const img = $('#pkImg');
+  if (img){ img.src = thumbURL(x.img); img.alt = x.n; }
+  const reg = $('#pkReg');
+  if (reg) reg.textContent = (x.reg === 'c' ? '民族乐器' : '西洋乐器') + ' · ' + x.fam;
+  const nm = $('#pkName'); if (nm) nm.textContent = x.n;
+  const en = $('#pkEn');  if (en) en.textContent = x.en;
+  const ds = $('#pkDesc'); if (ds) ds.textContent = x.voice || x.desc;
+  const btn = $('#pkPlay');
+  if (btn){
+    btn.classList.remove('playing');
+    btn.innerHTML = '<span class="pl-ic">▶</span> 试听音色';
+    btn.onclick = () => playInst(x.snd, btn);
+  }
+  const peek = $('#instPeek');
+  if (peek) peek.classList.add('on');
 }
 
 /* ---------- 答题页 ---------- */
