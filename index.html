@@ -796,7 +796,7 @@ const INSTR = [
 
   { k:'erhu', n:'二胡', en:'ERHU', fam:'弓弦', reg:'c', icon:'🎻', hot:18,
     vec:[44,98,88,98,96,44,98,58,72,52],
-    img:'inst-assets/img/erhu.webp', snd:'violin',
+    img:'inst-assets/img/erhu.webp', snd:'violin2',
     voice:'两根弦，学人说话，也学人哭。',
     desc:'你心里有很深的情绪，却不擅长直说。二胡只有两根弦，没有指板，音准全凭耳朵和手感——正因为难，它才那么像人声，能哭能诉。',
     why:'你想说的话，往往说不出口。二胡替你说，而且说得比语言更准。',
@@ -812,6 +812,7 @@ const INSTR = [
 
   { k:'horn', n:'圆号', en:'FRENCH HORN', fam:'铜管', reg:'w', icon:'🎺', hot:19,
     vec:[40,74,78,88,44,80,24,52,26,48],
+    img:'inst-assets/img/horn.webp', snd:'french_horn',
     voice:'我不喊，我把声音盘起来，慢慢铺开。',
     desc:'你身上有种往里收的力量。圆号是三米多长的管子盘成一个圈，声音从最里层慢慢绕出来，不刺耳，却能穿透整个乐队。它不抢，但没有它，整片和声就空了。',
     why:'你不太争台前，但清楚自己的位置在哪。圆号给的是那种"不响也重要"的分量感。',
@@ -832,7 +833,7 @@ const INSTR = [
 
   { k:'guqin', n:'古琴', en:'GUQIN', fam:'弹拨', reg:'c', icon:'🎼', hot:20,
     vec:[26,78,94,86,30,88,98,38,64,24],
-    img:'inst-assets/img/guqin.webp', snd:'koto',
+    img:'inst-assets/img/guqin.webp', snd:'koto2',
     voice:'七根弦，声音小到只有自己听得见。',
     desc:'你要的不是表演，是独处。古琴的音量小得惊人——它本来就不是为舞台造的，是给一个人在书房里弹给自己听的。这份"不表演"，正是它的骨气。',
     why:'你享受向内沉潜，也不喜欢被打扰。古琴是 24 件里最不社交的一件，也最养人。',
@@ -880,7 +881,7 @@ const INSTR = [
 
   { k:'sheng', n:'笙', en:'SHENG', fam:'吹管', reg:'c', icon:'🎵', hot:23,
     vec:[64,72,44,76,60,84,96,68,46,54],
-    img:'inst-assets/img/sheng.webp', snd:'harmonica',
+    img:'inst-assets/img/sheng.webp', snd:'harmonica2',
     voice:'我一个人，就吹得出一整个和声。',
     desc:'你是那种"能自己搭起一个完整世界"的人。笙是中国少见的能吹和声的管乐器，一根管子配一个簧，十个指头按住不同的音，一吹就是一片。',
     why:'你不满足于单线条，喜欢让事情有厚度。笙天生就是多声的。',
@@ -1337,49 +1338,14 @@ const DIM_W = (function(){
   return w;
 })();
 
-/* 校准偏移：离线算一次，让 24 件乐器在随机作答下命中率接近均匀 */
-const CALIB = (function(){
-  const bias = {};
-  INSTR.forEach(x => { bias[x.k] = 0; });
-  // 用固定种子随机作答，统计每件作为 Top1 的次数
-  let seed = 777;
-  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  const counts = {};
-  INSTR.forEach(x => { counts[x.k] = 0; });
-  const N = 3000;
-
-  for (let t = 0; t < N; t++){
-    const a = QUESTIONS.map(q => Math.floor(rnd() * q.opts.length));
-    const raw = {};
-    DIMS.forEach(d => { raw[d.k] = 0; });
-    QUESTIONS.forEach((q, i) => {
-      const o = q.opts[a[i]]; const w = o.w || {};
-      Object.keys(w).forEach(k => { if (k in raw) raw[k] += w[k]; });
-    });
-    const up = rawToPct(raw);
-    let best = null, bd = 1e9;
-    INSTR.forEach((inst, idx) => {
-      const ip = INST_PCT[idx];
-      let d2 = 0, ws = 0;
-      for (let i = 0; i < ip.length; i++){
-        const w = DIM_W[DIMS[i].k] || 1;
-        d2 += w * (up[i] - ip[i]) ** 2; ws += w;
-      }
-      const dist = Math.sqrt(d2 / ws);
-      if (dist < bd) { bd = dist; best = inst.k; }
-    });
-    if (best) counts[best]++;
-  }
-
-  // 目标：均匀 1/24；缺的加负偏置（更容易被选中），多的加正偏置
-  const target = N / INSTR.length;
-  INSTR.forEach(x => {
-    const c = counts[x.k] || 0;
-    // 偏置范围 -4 ~ +4
-    bias[x.k] = Math.max(-4, Math.min(4, (c - target) / target * 2.2));
-  });
-  return bias;
-})();
+/* 校准偏移：离线迭代求解的偏置表（用固定种子模拟随机作答，使 24 件命中率接近均匀）。
+   离线预存，运行时零开销；数值范围约 -8.5 ~ +4.5。 */
+const CALIB = {
+  piano:0.74, guitar:-1.46, violin:-8.50, drums:-1.08, sax:1.11, flute:4.55,
+  cello:0.47, ukulele:-6.40, bass:-2.21, clarinet:3.39, trumpet:-0.10, accordion:2.38,
+  harp:-0.32, harmonica:1.46, oboe:1.95, marimba:4.18, guzheng:1.66, erhu:-6.69,
+  horn:3.34, guqin:-2.78, pipa:-2.79, xiao:0.94, sheng:2.59, yangqin:3.60
+};
 
 function matchAll(vec){
   const up = vec;   // 已是百分位
@@ -1860,34 +1826,32 @@ function showPage(id){
 }
 /* ============================================================
    乐灵 · 音频与分享卡
-   音频：用 5 个音高采样合成一小段旋律（Audio 元素 + 定时调度）
+   音频：每件乐器一段 6 秒真实录音演奏片段（Audio 元素直接播放）
    ============================================================ */
 
-const SND_NOTES = ['C4', 'E4', 'G4', 'A4', 'C5'];
 const SND_PATH = 'inst-assets/snd/';
 const sndCache = {};
 let playTimer = null;
 let curPlayBtn = null;
 
-function sndURL(gm, note){
-  return SND_PATH + gm + '_' + note + '.mp3';
+function sndURL(gm){
+  return SND_PATH + gm + '.mp3';
 }
 
-function getAudio(gm, note){
-  const key = gm + '_' + note;
-  if (!sndCache[key]){
+function getAudio(gm){
+  if (!sndCache[gm]){
     const a = new Audio();
-    a.src = sndURL(gm, note);
+    a.src = sndURL(gm);
     a.preload = 'auto';
-    sndCache[key] = a;
+    sndCache[gm] = a;
   }
-  return sndCache[key];
+  return sndCache[gm];
 }
 
-/* 预热：进入结果页时把该乐器的 5 个音预加载好，点击即响 */
+/* 预热：进入结果页时把该乐器片段预加载好，点击即响 */
 function preloadInst(gm){
   if (!gm) return;
-  SND_NOTES.forEach(n => getAudio(gm, n));
+  getAudio(gm);
 }
 
 /* 停止所有播放 */
@@ -1927,7 +1891,7 @@ function resetBtn(btn){
   }
 }
 
-/* 播放一小段旋律：上行琶音 + 回落，共 6 个音 */
+/* 播放 6 秒真实录音片段，播完自动复位 */
 function playInst(gm, btn){
   if (!gm) return;
 
@@ -1944,38 +1908,25 @@ function playInst(gm, btn){
     setBtnPlaying(btn);
   }
 
-  // 预加载
-  SND_NOTES.forEach(n => getAudio(gm, n));
-
-  const seq = [0, 1, 2, 3, 4, 3];     // C E G A C A —— 上行再回落
-  const gap = 330;
-  let i = 0;
-
-  const tick = () => {
-    if (i >= seq.length){
-      // 收尾
-      playTimer = setTimeout(() => {
-        if (curPlayBtn){
-          curPlayBtn.classList.remove('playing');
-          resetBtn(curPlayBtn);
-          curPlayBtn = null;
-        }
-        playTimer = null;
-      }, 700);
-      return;
+  const a = getAudio(gm);
+  const finish = () => {
+    if (curPlayBtn){
+      curPlayBtn.classList.remove('playing');
+      resetBtn(curPlayBtn);
+      curPlayBtn = null;
     }
-    const a = getAudio(gm, SND_NOTES[seq[i]]);
-    try {
-      a.currentTime = 0;
-      a.volume = 0.85;
-      const pr = a.play();
-      if (pr && pr.catch) pr.catch(() => {});
-    } catch (e) {}
-    i++;
-    playTimer = setTimeout(tick, gap);
+    playTimer = null;
   };
+  a.onended = finish;
+  try {
+    a.currentTime = 0;
+    a.volume = 0.9;
+    const pr = a.play();
+    if (pr && pr.catch) pr.catch(() => { finish(); });
+  } catch (e) { finish(); }
 
-  tick();
+  // 兜底：万一 onended 不触发，7 秒后强制复位
+  playTimer = setTimeout(finish, 7000);
 }
 
 function drawShareCard(){
