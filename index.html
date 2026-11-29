@@ -228,6 +228,50 @@ a{color:inherit;text-decoration:none}
 .lv-lo .db-track i{background:#A9B3C0}
 .lv-lo .db-v{color:#8A94A2}
 
+/* 性格 / 思维 卡片 */
+.persona-card{margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:13px;
+  padding:15px 17px;position:relative;overflow:hidden}
+.persona-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--red),rgba(168,68,58,.25))}
+.persona-card.mind::before{background:linear-gradient(180deg,var(--blue),rgba(46,90,120,.2))}
+.pc-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.pc-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;
+  letter-spacing:.08em;color:var(--red);background:rgba(168,68,58,.09);
+  padding:4px 10px;border-radius:100px}
+.persona-card.mind .pc-badge{color:var(--blue);background:rgba(46,90,120,.09)}
+.pc-type{font-size:14px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+.pc-desc{font-size:13px;line-height:1.9;color:var(--ink2)}
+
+/* 排行榜点击提示 */
+.rank-hint{display:inline-flex;align-items:center;gap:6px;margin:6px 0 12px;
+  font-size:11.5px;font-weight:800;color:var(--red);background:rgba(168,68,58,.08);
+  padding:7px 13px;border-radius:100px;letter-spacing:.02em}
+.rank-hint .pl-ic{font-size:8px;margin:0}
+
+/* 画像左右分栏 */
+.profile-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
+.profile-left{min-width:0}
+.pr-block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.pr-block.dim{border-color:rgba(46,90,120,.16);background:linear-gradient(180deg,rgba(46,90,120,.04),#fff)}
+.pr-t{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;
+  letter-spacing:.09em;color:var(--red);margin-bottom:9px}
+.pr-block.dim .pr-t{color:var(--blue)}
+.pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:6px 0;border-bottom:1px dashed rgba(221,212,191,.85);font-size:12.5px}
+.pr-row:last-child{border:none;padding-bottom:0}
+.pr-row b{font-weight:800;color:var(--ink)}
+.pr-row span{font-size:11px;color:var(--mute);white-space:nowrap}
+.pr-tip{background:rgba(27,42,65,.04);border-radius:10px;padding:11px 14px}
+.pr-tip b{display:block;font-size:10.5px;font-weight:900;letter-spacing:.08em;
+  color:var(--dim);margin-bottom:4px}
+.pr-tip p{font-size:11.5px;line-height:1.75;color:var(--mute)}
+
+@media(min-width:560px){
+  .profile-grid{grid-template-columns:auto 1fr;align-items:start}
+  .profile-left{width:330px}
+  .radar-wrap{max-width:330px;margin:0}
+}
+
 /* 雷达 */
 .radar-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;
   padding:6px;margin-top:12px;max-width:330px;margin-left:auto;margin-right:auto}
@@ -262,12 +306,19 @@ a{color:inherit;text-decoration:none}
   font-size:9px;margin-right:5px;line-height:1;vertical-align:1px}
 .rh-play .pl-ic{font-size:8.5px}
 /* 榜单项可点 + 试听键 */
-.rank-board li{cursor:pointer;transition:background .15s}
-.rank-board li:active{background:rgba(27,42,65,.04)}
-.rb-snd{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(27,42,65,.06);color:var(--ink2);transition:background .15s,color .15s}
-.rb-snd .pl-ic{margin:0;font-size:8px}
-.rb-snd.playing{background:var(--red);color:#fff}
+.rank-board li{cursor:pointer;transition:background .15s;border-radius:8px;padding:10px 6px}
+.rank-board li:hover{background:rgba(27,42,65,.035)}
+.rank-board li:active{background:rgba(27,42,65,.06)}
+.rb-snd{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
+  padding:4px 9px 4px 7px;border-radius:100px;
+  background:rgba(27,42,65,.07);color:var(--ink2);
+  border:1px solid rgba(27,42,65,.1);
+  transition:background .15s,color .15s}
+.rb-snd .pl-ic{margin:0;font-size:7px}
+.rb-snd em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.02em}
+.rb-snd:hover{background:rgba(168,68,58,.1);color:var(--red);border-color:rgba(168,68,58,.24)}
+.rb-snd.playing{background:var(--red);color:#fff;border-color:var(--red)}
+.rb-snd.playing .pl-ic{font-size:7px}
 .rank-board{list-style:none;margin-top:6px}
 .rank-board li{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rb-no{flex:0 0 22px;font-family:monospace;font-size:11px;font-weight:800;color:var(--mute)}
@@ -429,6 +480,10 @@ const INSTR = [
     start:'先认清中央 C 与八度关系，右手五指原位练一个月，再碰左手。头一个月别急着弹曲子，手型比旋律重要。',
     cost:'电钢 3–5 千可起步，能戴耳机不扰邻；真钢还要考虑调律和空间。',
     tags:['能坐得住','喜欢结构','追求扎实'],
+    ptag:'建筑师型 · INTJ',
+    pdesc:'你习惯先在脑子里把整件事搭好骨架，再一块块填进去。不急着动手，但一旦开始就要求严丝合缝。',
+    mtag:'结构化思维',
+    mdesc:'先看全局结构，再拆成模块。你受不了"大概齐"，宁愿慢一点也要搭稳。',
     watch:'别一上手就奔着《梦中的婚礼》，手型塌了后期改比重新学还慢。' },
 
   { k:'guitar', n:'民谣吉他', en:'ACOUSTIC GUITAR', fam:'弹拨', reg:'w', icon:'🎸', hot:2,
@@ -440,6 +495,10 @@ const INSTR = [
     start:'C、G、Am、F 四个和弦先啃下来，这足够弹几百首歌。F 是新手第一道坎，按不住多半是姿势问题，不是手残。',
     cost:'千元级面单够用，百元合板也能练手。',
     tags:['爱唱','要社交','想快出成果'],
+    ptag:'传播者型 · ENFP',
+    pdesc:'你天生带点舞台感，也懂得怎么把气氛递出去。比起独享，你更享受"我一起头，大家一起"的那种热。',
+    mtag:'共情式表达',
+    mdesc:'先感受对方要什么，再调整自己怎么说。你的强项不是讲清楚，是让人觉得被说中了。',
     watch:'别买三百块以下的"练习琴"，弦距高到能割手，八成会劝退你。' },
 
   { k:'violin', n:'小提琴', en:'VIOLIN', fam:'弓弦', reg:'w', icon:'🎻', hot:3,
@@ -451,6 +510,10 @@ const INSTR = [
     start:'空弦慢拉二十分钟，把弓走直，比拉曲子重要十倍。找个老师，别自学——姿势错了后期改比重学还难。',
     cost:'入门琴 1–2 千，加陪练课第一年投入不小。',
     tags:['能忍','要好听','肯长期'],
+    ptag:'苦行者型 · ISTJ',
+    pdesc:'你愿意为一件对的事熬很久，哪怕前半年全是难听的声音。你要的不是快，是准。',
+    mtag:'精算式思维',
+    mdesc:'对偏差极度敏感，一个音差半度你听得出。宁可重来十遍，也不接受"差不多"。',
     watch:'头半年像锯木头很正常，别拿自己和学了三年的人比。' },
 
   { k:'drums', n:'架子鼓', en:'DRUMS', fam:'打击', reg:'w', icon:'🥁', hot:4,
@@ -462,6 +525,10 @@ const INSTR = [
     start:'先练单跳和双跳，节拍器开到 60，一格一格数。四肢分离是最大的坎，急不来。',
     cost:'电子鼓 3 千起可静音，真鼓要考虑隔音和邻居。',
     tags:['身体先动','情绪要出口','不怕吵'],
+    ptag:'驱动者型 · ESTP',
+    pdesc:'你的身体比脑子快半拍，情绪不走语言走动作。需要一个大的出口，不然会堵。',
+    mtag:'即时反应式思维',
+    mdesc:'不预设太多，来了就接。你在混乱里反而更清醒，按部就班反而让你迟钝。',
     watch:'住楼房别买真鼓，一次投诉就能让你放弃。先上电子鼓。' },
 
   { k:'sax', n:'萨克斯', en:'SAXOPHONE', fam:'木管', reg:'w', icon:'🎷', hot:5,
@@ -473,6 +540,10 @@ const INSTR = [
     start:'先练长音，一口气稳住二十秒。再练吐音和气口连接——气不够，音就飘。',
     cost:'入门中音萨克斯 3–6 千，哨片是持续消耗。',
     tags:['外放','浪漫','爱即兴'],
+    ptag:'浪漫派 · ESFP',
+    pdesc:'你有种不遮掩的真性情，喜欢就大声喜欢。不太擅长克制，但这份不管不顾很动人。',
+    mtag:'氛围优先思维',
+    mdesc:'先感觉这个场子要什么，再决定自己给什么。理性和规矩，在你的排序里排在感受之后。',
     watch:'哨片别一次买一盒，先试两三种硬度，找到吹着不费劲的那款。' },
 
   { k:'flute', n:'长笛', en:'FLUTE', fam:'木管', reg:'w', icon:'🪈', hot:6,
@@ -484,6 +555,10 @@ const INSTR = [
     start:'先学腹式呼吸，再学把气吹进吹口。很多人卡半个月，只是因为气吹偏了。',
     cost:'入门笛 1.5–3 千；长笛穿透力强，注意练习场地。',
     tags:['爱干净','气息稳','不张扬'],
+    ptag:'清教徒型 · INFJ',
+    pdesc:'你对"干净"有近乎洁癖的要求，不喜欢含糊、不喜欢拖泥带水。宁可少，不要杂。',
+    mtag:'去噪式思维',
+    mdesc:'擅长把复杂的东西削到一个最纯的核。你的判断力体现在"砍掉什么"，而不是"加上什么"。',
     watch:'头几次吹不出声很常见，别用力猛吹，越猛越没声。' },
 
   { k:'cello', n:'大提琴', en:'CELLO', fam:'弓弦', reg:'w', icon:'🎼', hot:7,
@@ -495,6 +570,10 @@ const INSTR = [
     start:'坐姿和弓法是根本。先学把弓毛贴住弦（不是压下去），拉出饱满不发抖的长音。',
     cost:'入门琴 3 千起，体积大，要考虑搬运。',
     tags:['内敛','有厚度','能沉住'],
+    ptag:'承重者型 · ISFJ',
+    pdesc:'你的情绪是往里沉的，不轻易外露，但一开口分量很足。你习惯做那个托底的人。',
+    mtag:'深层归因思维',
+    mdesc:'不满足于表面原因，总想往下挖一层。别人看到事，你看到事底下的情绪。',
     watch:'琴比人高，通勤是真实成本。先确认你能接受背着它出门。' },
 
   { k:'ukulele', n:'尤克里里', en:'UKULELE', fam:'弹拨', reg:'w', icon:'🎵', hot:8,
@@ -506,6 +585,10 @@ const INSTR = [
     start:'四个和弦（C、Am、F、G7）就能弹唱大量歌。第一周先让手指记住位置，别急着扫弦。',
     cost:'百元级即可，是 24 件里门槛最低的。',
     tags:['怕疼','要轻松','爱分享'],
+    ptag:'轻盈派 · ESFP',
+    pdesc:'你不打算为任何事吃太多苦，这没什么不好。你更擅长把普通的一天调成有点甜的样子。',
+    mtag:'低门槛优先思维',
+    mdesc:'先找最容易开始的那条路，边走边看。你相信完成比完美重要，也确实因此走得更远。',
     watch:'它确实简单，但想弹得好听，右手节奏比左手和弦更值得练。' },
 
   { k:'bass', n:'贝斯', en:'BASS', fam:'弹拨', reg:'w', icon:'🎶', hot:9,
@@ -517,6 +600,10 @@ const INSTR = [
     start:'先练根音走向和节拍稳定。贝斯最忌抢拍——宁可少一个音，不能早半拍。',
     cost:'入门贝斯 1.5–3 千，还要配音箱或声卡。',
     tags:['不爱抢','稳','懂配合'],
+    ptag:'基石型 · ISTP',
+    pdesc:'你不争台前，但清楚自己在撑什么。别人热闹的时候，你在底下稳住那条线。',
+    mtag:'系统支撑思维',
+    mdesc:'习惯先想"整体会不会塌"，再想"我出不出彩"。你的价值感来自不可替代，而非被看见。',
     watch:'低音在小喇叭上几乎听不见，练琴时别只用手机外放判断好坏。' },
 
   { k:'clarinet', n:'单簧管', en:'CLARINET', fam:'木管', reg:'w', icon:'🎵', hot:10,
@@ -528,6 +615,10 @@ const INSTR = [
     start:'先练口型（嘴的密封），再练长音。哨片和卡箍位置差一点，音色就垮。',
     cost:'入门 2–4 千，哨片是持续消耗。',
     tags:['多面','能屈能伸','不怕基本功'],
+    ptag:'变形者型 · ENTP',
+    pdesc:'你身上有好几副面孔，而且切换自如。既能低声细语，也能突然拔高，别人很难给你贴一个标签。',
+    mtag:'多路径思维',
+    mdesc:'不守着一个解法，喜欢试探边界。你的优势是"都能聊"，短板是"难以定性"。',
     watch:'换季时木管容易裂，注意保湿，别放在暖气边。' },
 
   { k:'trumpet', n:'小号', en:'TRUMPET', fam:'铜管', reg:'w', icon:'🎺', hot:11,
@@ -539,6 +630,10 @@ const INSTR = [
     start:'先练唇振（不装号嘴也能振响），再上号嘴。高音别硬憋，越用力越上不去。',
     cost:'入门 1.5–3 千；练习音量极大，务必考虑场地。',
     tags:['要存在感','有力气','不怕直白'],
+    ptag:'宣告者型 · ESTJ',
+    pdesc:'你要的不是参与，是被听见。有话直说，不绕弯子，宁可刺耳也不含糊。',
+    mtag:'目标直达思维',
+    mdesc:'先定结论，再倒推路径。你讨厌无效讨论，喜欢把话摊在桌面上。',
     watch:'邻居问题和鼓一样真实。可以在琴行租练习室，或加弱音器。' },
 
   { k:'accordion', n:'手风琴', en:'ACCORDION', fam:'键盘', reg:'w', icon:'🪗', hot:12,
@@ -550,6 +645,10 @@ const INSTR = [
     start:'先练风箱的均匀（这是灵魂），再练右手。左手贝斯键排列特殊，需要单独记。',
     cost:'入门 3–6 千，重量不轻，要考虑体力。',
     tags:['热情','能扛','爱热闹'],
+    ptag:'凝聚者型 · ESFJ',
+    pdesc:'你身上有种旧派的热情，习惯把人和人拢到一块儿。一个人也能演出一支乐队的效果。',
+    mtag:'整合式思维',
+    mdesc:'擅长把零散的人和事组织成一个局。你在意"大家是不是都在"，多于"我是不是最亮的"。',
     watch:'琴身十公斤上下，练久了肩背会酸。买之前先试试重量。' },
 
   { k:'harp', n:'竖琴', en:'HARP', fam:'弹拨', reg:'w', icon:'🎵', hot:13,
@@ -561,6 +660,10 @@ const INSTR = [
     start:'先练手指的独立和放松，再学踏板的换音。手型一旦僵，声音立刻发木。',
     cost:'入门级也要万元以上，是 24 件里投入最高的。',
     tags:['不着急','要质感','气质派'],
+    ptag:'澄澈者型 · INFP',
+    pdesc:'你追求的是质感，不是效率。别人赶路的时候，你在意脚下这块地踏不踏实。',
+    mtag:'审美判断思维',
+    mdesc:'先问"这样美不美、对不对"，再问"这样快不快"。你的标准是内在的，不太受外部左右。',
     watch:'预算不足可以先学"竖琴入门课"用琴行的琴，别急着买。' },
 
   { k:'harmonica', n:'口琴', en:'HARMONICA', fam:'簧片', reg:'w', icon:'🎵', hot:14,
@@ -572,6 +675,10 @@ const INSTR = [
     start:'先练单孔含法，把"含三孔只吹出一孔"练稳，这是分水岭。再学压音。',
     cost:'一两百就能起步，专业级也不过几百。',
     tags:['随处可用','低调','自足'],
+    ptag:'独行者型 · ISFP',
+    pdesc:'你要的是随时能开始的自由。不等条件齐备，口袋里有什么就用什么。',
+    mtag:'即取即用思维',
+    mdesc:'条件不完美也能开工。你不太做长期规划，但临场应变的能力强得惊人。',
     watch:'别用肥皂洗手后再吹，簧片怕水；吹完记得甩干晾放。' },
 
   { k:'oboe', n:'双簧管', en:'OBOE', fam:'木管', reg:'w', icon:'🎵', hot:15,
@@ -583,6 +690,10 @@ const INSTR = [
     start:'先学自己做哨片或学会挑哨片（这是半个技术活），再练长音。',
     cost:'入门 1–2 万，哨片要自己修，是 24 件里最费心的。',
     tags:['较真','诚实','不迁就'],
+    ptag:'较真者型 · INTJ',
+    pdesc:'你在意准确，不在意讨喜。哪怕说出来的话带点刺，也要说那个真的。',
+    mtag:'求真式思维',
+    mdesc:'宁可结论难听，也不要漂亮的假话。你的判断标准是"是不是这样"，不是"大家爱不爱听"。',
     watch:'"双簧管难"不是传说。做好前两年声音不稳的心理准备。' },
 
   { k:'marimba', n:'马林巴', en:'MARIMBA', fam:'打击', reg:'w', icon:'🎵', hot:16,
@@ -594,6 +705,10 @@ const INSTR = [
     start:'先练四槌持法（或先双槌打旋律），再练滚奏。力度均匀比速度重要。',
     cost:'入门 5 千起，体积大；也可先用练习键盘。',
     tags:['节奏旋律都要','温暖','有力'],
+    ptag:'双修者型 · ENFJ',
+    pdesc:'你既有身体的冲动，也舍不下旋律的美。两边都想要，也都放不下。',
+    mtag:'双轨思维',
+    mdesc:'习惯同时用两种方式处理同一件事——既讲逻辑，也讲感觉。你的协调能力来自这种内在的拉扯。',
     watch:'价格和体积是硬门槛，可以先在乐团或学校练，不必自己买。' },
 
   /* ========== 民族 8 ========== */
@@ -606,6 +721,10 @@ const INSTR = [
     start:'先练勾托抹托的基本指法，再学左手按音。摇指是古筝的灵魂，得单独下功夫。',
     cost:'入门 2–4 千，21 弦标准型够用到业余十级。',
     tags:['东方','要画面','出效果快'],
+    ptag:'画面感型 · ENFP',
+    pdesc:'你一开口就要有画面。不喜欢抽象地讲道理，喜欢让人直接"看见"。',
+    mtag:'具象化思维',
+    mdesc:'把想法翻译成场景、故事、颜色。你讲不清楚的时候，会想画给你看。',
     watch:'琴长一米六，先量好家里放琴的位置和搬运路线。' },
 
   { k:'erhu', n:'二胡', en:'ERHU', fam:'弓弦', reg:'c', icon:'🎻', hot:18,
@@ -617,6 +736,10 @@ const INSTR = [
     start:'先练长弓与分弓，把弓拉直拉平。音准靠耳，前期最好有老师纠手型。',
     cost:'入门 1 千上下，携带极方便，一个琴盒就够。',
     tags:['情绪深','像人声','便携'],
+    ptag:'倾诉者型 · ISFP',
+    pdesc:'你心里装了很多话，但不太擅长直说。情绪要找一条别的路出来。',
+    mtag:'情绪优先思维',
+    mdesc:'先处理感受，再处理事实。你的判断常常"说不清理由，但就是觉得不对"。',
     watch:'"二胡拉断腰"说的是运弓，前三个月手臂会酸，正常。' },
 
   { k:'dizi', n:'笛子', en:'DIZI', fam:'吹管', reg:'c', icon:'🎵', hot:19,
@@ -628,6 +751,10 @@ const INSTR = [
     start:'先练口风（气流角度），再练"超吹"上高音。笛膜贴不好，音色全废。',
     cost:'入门 100–300 元，是最便宜的民族乐器之一。',
     tags:['明朗','直接','便宜好上手'],
+    ptag:'明朗派 · ESFP',
+    pdesc:'你身上有股敞亮的劲儿，不爱绕弯子。开心就笑，不高兴也写在脸上。',
+    mtag:'直线思维',
+    mdesc:'从 A 到 B 走最直的那条。你不太琢磨弦外之音，也因此少了很多内耗。',
     watch:'笛膜是消耗品，学会自己贴，别每次都跑琴行。' },
 
   { k:'guqin', n:'古琴', en:'GUQIN', fam:'弹拨', reg:'c', icon:'🎼', hot:20,
@@ -639,6 +766,10 @@ const INSTR = [
     start:'先学右手基本指法（抹、挑、勾、剔），再学左手的吟猱。减字谱要单独认。',
     cost:'入门 2–5 千，好琴上万；音量小，不用担心扰邻。',
     tags:['独处','极静','不表演'],
+    ptag:'隐士型 · INFP',
+    pdesc:'你享受向内沉潜，不需要观众也不需要掌声。热闹是别人的，安静是你的。',
+    mtag:'内省式思维',
+    mdesc:'习惯反复咀嚼同一件事，直到尝出味道。你的深度来自独处，而不是交流。',
     watch:'别用"能不能弹给谁听"衡量它。古琴的听众首先是你自己。' },
 
   { k:'pipa', n:'琵琶', en:'PIPA', fam:'弹拨', reg:'c', icon:'🎼', hot:21,
@@ -650,6 +781,10 @@ const INSTR = [
     start:'先练弹挑的基本功，每天几百下。轮指是琵琶的命门，得练很久才匀。',
     cost:'入门 1–2 千，专业演奏级上万。',
     tags:['有力量','技术流','江湖气'],
+    ptag:'剑客型 · ENTJ',
+    pdesc:'你有种凌厉的美感，做事带锋芒。要么不做，要做就做到别人做不了的程度。',
+    mtag:'攻坚式思维',
+    mdesc:'专挑最难的那块啃。你不怕复杂，怕的是没有挑战，那会让你失去兴致。',
     watch:'琵琶横抱，姿势别扭，前期肩膀和手腕容易紧，注意放松。' },
 
   { k:'xiao', n:'箫', en:'XIAO', fam:'吹管', reg:'c', icon:'🎵', hot:22,
@@ -661,6 +796,10 @@ const INSTR = [
     start:'先练气息的细长（不是用力），再学指法。箫口比笛子难含，要有耐心。',
     cost:'入门 200–600 元，比笛子稍贵，也更挑气息。',
     tags:['沉静','夜型','不讨好'],
+    ptag:'夜行者型 · INFJ',
+    pdesc:'你的气质是往下沉的，不争不抢，也不解释。一个人待着的时候，你最像你自己。',
+    mtag:'慢思考',
+    mdesc:'不急着给结论，让事情在心里放一放。你想通得慢，但想通之后很少改。',
     watch:'箫很吃气息，肺活量小的人前期会觉得憋，正常，练一个月就顺了。' },
 
   { k:'sheng', n:'笙', en:'SHENG', fam:'吹管', reg:'c', icon:'🎵', hot:23,
@@ -672,6 +811,10 @@ const INSTR = [
     start:'先练气息稳定与按孔密封，再学传统和音。笙的簧片娇气，怕摔怕潮。',
     cost:'入门 1–3 千，簧片维修需找师傅。',
     tags:['能搭结构','有厚度','和声感'],
+    ptag:'架构者型 · INTJ',
+    pdesc:'你不满足于单线条，喜欢让事情有厚度。一个人就能把整个和声撑起来。',
+    mtag:'分层思维',
+    mdesc:'看问题习惯分出主次层。你总在同时处理好几条线，还要求它们互不打架。',
     watch:'笙在民乐团里位置很稳，想进乐团的话它是稀缺项。' },
 
   { k:'yangqin', n:'扬琴', en:'YANGQIN', fam:'击弦', reg:'c', icon:'🎵', hot:24,
@@ -683,6 +826,10 @@ const INSTR = [
     start:'先练单音与轮竹，再学双手分工。力度控制是它最吃功夫的地方。',
     cost:'入门 2–4 千，体积较大，需要一张稳的琴架。',
     tags:['颗粒感','两头都要','乐团常客'],
+    ptag:'织网者型 · ENTP',
+    pdesc:'你介于秩序和灵动之间，既要清晰的结构，又要能跑起来的自由。',
+    mtag:'网络化思维',
+    mdesc:'习惯把事情连成一张网看，而不是排成一条线。你的强项是发现"这两件事居然有关"。',
     watch:'琴弦多、调音费时。买个调音器，学会自己调，能省很多事。' }
 ];
 
@@ -1255,7 +1402,9 @@ function renderResult(R){
       <span class="rb-reg">${x.inst.reg === 'c' ? '民' : '西'}</span>
       <span class="rb-bar"><i style="width:${x.pct}%"></i></span>
       <span class="rb-pct">${x.pct}%</span>
-      <button class="rb-snd" title="试听"><span class="pl-ic">▶</span></button>
+      <span class="rb-snd" role="button" tabindex="0" aria-label="试听${x.inst.n}">
+        <span class="pl-ic">▶</span><em>试听</em>
+      </span>
     </li>`).join('');
 
   // 其余 18 件
@@ -1313,6 +1462,25 @@ function renderResult(R){
     <div class="sec-k">WHY THIS ONE</div>
     <h2>为什么是${t.n}</h2>
     <p class="lead">${t.desc}</p>
+
+    <!-- 性格标签卡 -->
+    <div class="persona-card">
+      <div class="pc-head">
+        <span class="pc-badge">${icon('OUT', 13)} 性格类型</span>
+        <span class="pc-type">${t.ptag}</span>
+      </div>
+      <p class="pc-desc">${t.pdesc}</p>
+    </div>
+
+    <!-- 思维模式卡 -->
+    <div class="persona-card mind">
+      <div class="pc-head">
+        <span class="pc-badge">${icon('SYS', 13)} 思维模式</span>
+        <span class="pc-type">${t.mtag}</span>
+      </div>
+      <p class="pc-desc">${t.mdesc}</p>
+    </div>
+
     <div class="why-box">
       <div class="why-t">${icon('SOLO', 14)} 它和你的相似之处</div>
       <p>${t.why}</p>
@@ -1324,19 +1492,29 @@ function renderResult(R){
   <section class="sec">
     <div class="sec-k">YOUR PROFILE</div>
     <h2>你的十个侧面</h2>
-    <div class="radar-wrap">${radar}</div>
-    <p class="radar-note">实线是你，虚线是${t.n}。两者越贴合，说明这件乐器越像你。</p>
-    <div class="dim-list">${dimBars}</div>
-    <div class="strong-weak">
-      <div class="sw-col up">
-        <div class="sw-t">最突出的三面</div>
-        ${R.strongDims.map(d => `<div class="sw-item"><span class="sw-ic">${icon(d.k, 14)}</span><b>${d.n}</b><span class="sw-v">${d.hi}</span></div>`).join('')}
+
+    <!-- 左右分栏：左雷达 + 右解读，填满横向空间 -->
+    <div class="profile-grid">
+      <div class="profile-left">
+        <div class="radar-wrap">${radar}</div>
       </div>
-      <div class="sw-col down">
-        <div class="sw-t">相对安静的两面</div>
-        ${R.weakDims.map(d => `<div class="sw-item"><span class="sw-ic">${icon(d.k, 14)}</span><b>${d.n}</b><span class="sw-v">${d.lo}</span></div>`).join('')}
+      <div class="profile-right">
+        <div class="pr-block">
+          <div class="pr-t">${icon('OUT', 13)} 你最突出的三面</div>
+          ${R.strongDims.map(d => `<div class="pr-row"><b>${d.n}</b><span>${d.hi}</span></div>`).join('')}
+        </div>
+        <div class="pr-block dim">
+          <div class="pr-t">${icon('IMP', 13)} 相对安静的两面</div>
+          ${R.weakDims.map(d => `<div class="pr-row"><b>${d.n}</b><span>${d.lo}</span></div>`).join('')}
+        </div>
+        <div class="pr-tip">
+          <b>怎么看这张图</b>
+          <p>实线是你，虚线是${t.n}。两条线越贴合，说明这件乐器越像你。</p>
+        </div>
       </div>
     </div>
+
+    <div class="dim-list">${dimBars}</div>
   </section>
 
   <!-- 怎么开始 -->
@@ -1354,6 +1532,9 @@ function renderResult(R){
   <section class="sec">
     <div class="sec-k">FULL RANKING</div>
     <h2>24 件乐器的完整匹配</h2>
+    <div class="rank-hint">
+      <span class="pl-ic">▶</span>点击任意一行，听一听这件乐器的声音
+    </div>
     <ul class="rank-board">${board}</ul>
     <div class="rank-rest">${rest}</div>
     <p class="rank-note">西＝西洋乐器　民＝民族乐器</p>
@@ -1498,8 +1679,32 @@ function stopAll(){
   });
   if (curPlayBtn){
     curPlayBtn.classList.remove('playing');
-    curPlayBtn.innerHTML = '<span class="pl-ic">▶</span>试听';
+    resetBtn(curPlayBtn);
     curPlayBtn = null;
+  }
+}
+
+/* 按钮状态切换：兼容主按钮（纯文字）与榜单项（图标+em 文案） */
+function setBtnPlaying(btn){
+  if (!btn) return;
+  const em = btn.querySelector('em');
+  if (em){
+    btn.querySelector('.pl-ic').textContent = '❚❚';
+    em.textContent = '播放中';
+  } else {
+    btn.innerHTML = '<span class="pl-ic">❚❚</span>播放中';
+  }
+}
+
+function resetBtn(btn){
+  if (!btn) return;
+  const em = btn.querySelector('em');
+  if (em){
+    btn.querySelector('.pl-ic').textContent = '▶';
+    em.textContent = '试听';
+  } else {
+    const label = btn.id === 'btnPlayMain' ? '试听这段音色' : '试听';
+    btn.innerHTML = '<span class="pl-ic">▶</span>' + label;
   }
 }
 
@@ -1517,7 +1722,7 @@ function playInst(gm, btn){
   if (btn){
     curPlayBtn = btn;
     btn.classList.add('playing');
-    btn.innerHTML = '<span class="pl-ic">❚❚</span>播放中';
+    setBtnPlaying(btn);
   }
 
   // 预加载
@@ -1533,7 +1738,7 @@ function playInst(gm, btn){
       playTimer = setTimeout(() => {
         if (curPlayBtn){
           curPlayBtn.classList.remove('playing');
-          curPlayBtn.innerHTML = '<span class="pl-ic">▶</span>试听';
+          resetBtn(curPlayBtn);
           curPlayBtn = null;
         }
         playTimer = null;
