@@ -267,9 +267,13 @@ a{color:inherit;text-decoration:none}
 .pr-tip p{font-size:11.5px;line-height:1.75;color:var(--mute)}
 
 @media(min-width:560px){
-  .profile-grid{grid-template-columns:auto 1fr;align-items:start}
-  .profile-left{width:330px}
-  .radar-wrap{max-width:330px;margin:0}
+  .profile-grid{grid-template-columns:330px 1fr;align-items:stretch;gap:16px}
+  .profile-left{width:auto;display:flex;flex-direction:column}
+  /* 关键：去掉雷达自身的上边距，让它与右侧第一张卡顶部严格齐平 */
+  .profile-left .radar-wrap{max-width:none;margin:0;height:100%;
+    display:flex;align-items:center;justify-content:center}
+  .profile-right{display:flex;flex-direction:column;gap:10px}
+  .pr-block{margin-bottom:0}
 }
 
 /* ===== 乐器百科 ===== */
@@ -1142,7 +1146,88 @@ const QUESTIONS = [
       { t:'近乎白光的亮，能穿透整个厅', w:{BRI:2,OUT:2,PRC:1,SOC:1} },
       { t:'深褐到近乎黑，沉在底下', w:{BRI:-2,OUT:-1,SOLO:1,EAS:1} },
       { t:'暖黄，中间那种，不刺也不闷', w:{BRI:0,MEL:2,SOC:1,OUT:1} },
-      { t:'冷银，薄薄一层，有点距离', w:{BRI:1,PRC:2,OUT:-1,SOLO:1} } ] }
+      { t:'冷银，薄薄一层，有点距离', w:{BRI:1,PRC:2,OUT:-1,SOLO:1} } ] },
+/* ===== 非音乐性人格题：从做事方式、思维习惯、社交倾向反推 ===== */
+
+  /* 33 面对复杂任务 */
+  { q:'接手一件从没做过的事，你第一步做什么？',
+    opts:[
+      { t:'先把它拆成几块，画个流程图再说', w:{SYS:2,PRC:2,OUT:-1} },
+      { t:'先找做过的人问一遍，听他怎么讲', w:{SOC:2,EAS:1,IMP:1} },
+      { t:'直接上手试，边做边改', w:{IMP:2,PHY:1,SYS:-2} },
+      { t:'先在心里放几天，等它自己长清楚', w:{SOLO:2,OUT:-2,PRC:1} } ] },
+
+  /* 34 犯错之后 */
+  { q:'发现自己搞砸了一件事，你通常？',
+    opts:[
+      { t:'反复回放细节，找到那个拐错弯的点', w:{PRC:2,SYS:1,OUT:-1} },
+      { t:'先跟相关的人说清楚，别拖着', w:{SOC:2,OUT:2,PRC:-1} },
+      { t:'算了，重来一遍比复盘快', w:{IMP:1,PHY:1,SYS:-2} },
+      { t:'闷一会儿，等情绪过去再处理', w:{OUT:-2,SOLO:1,MEL:1} } ] },
+
+  /* 35 学新东西的方式 */
+  { q:'学一样完全陌生的技能，哪种方式你最能坚持？',
+    opts:[
+      { t:'跟着教程一步步来，每步都要弄懂', w:{SYS:2,PRC:2,EAS:1} },
+      { t:'找个人一起学，互相盯着', w:{SOC:2,OUT:1,MEL:1} },
+      { t:'先做点能马上看到成果的小东西', w:{IMP:2,PHY:1,BRI:1} },
+      { t:'自己找资料，按自己的节奏来', w:{SOLO:2,OUT:-2,SYS:1} } ] },
+
+  /* 36 独处还是人群 */
+  { q:'一个空出来的周末，你更想怎么过？',
+    opts:[
+      { t:'一个人待着，做点没人打扰的事', w:{OUT:-2,SOLO:2,EAS:1} },
+      { t:'约人出去，热闹一点才像放假', w:{OUT:2,SOC:2,PHY:1} },
+      { t:'看情况，人对了就出去', w:{SOC:1,MEL:1,IMP:1} },
+      { t:'做点手艺活，动手比说话舒服', w:{PHY:2,PRC:2,OUT:-1} } ] },
+
+  /* 37 面对规则 */
+  { q:'一件事有明确规定，但你觉得那样不合理，你会？',
+    opts:[
+      { t:'照规矩办，先把事做完再提意见', w:{SYS:2,PRC:2,EAS:1} },
+      { t:'按自己的想法改着做，结果对就行', w:{IMP:2,SYS:-2,OUT:1} },
+      { t:'找人说，争取把规则改掉', w:{SOC:2,OUT:2,SYS:-1} },
+      { t:'不吭声，但心里记着', w:{OUT:-1,PRC:1,SOLO:1} } ] },
+
+  /* 38 注意力焦点 */
+  { q:'走进一个陌生的房间，你最先注意到什么？',
+    opts:[
+      { t:'整体的光线和氛围', w:{BRI:2,EAS:1,MEL:1} },
+      { t:'东西摆得乱不乱、有没有规律', w:{SYS:2,PRC:1,BRI:-1} },
+      { t:'房间里有没有人，都是谁', w:{SOC:2,OUT:2} },
+      { t:'有没有哪个细节特别扎眼', w:{PRC:2,BRI:1,OUT:-1} } ] },
+
+  /* 39 表达情绪 */
+  { q:'心里堵得慌的时候，你更可能？',
+    opts:[
+      { t:'找人把话说完，说完就轻了', w:{SOC:2,OUT:2,MEL:1} },
+      { t:'出去走走、动一动，身体先松开', w:{PHY:2,IMP:1,OUT:1} },
+      { t:'做点安静的事，让情绪自己散', w:{OUT:-2,SOLO:2,EAS:1} },
+      { t:'死磕一件难的事，把劲用掉', w:{PRC:2,SYS:1,SOLO:1} } ] },
+
+  /* 40 时间的感受 */
+  { q:'你对「时间」的感觉更接近？',
+    opts:[
+      { t:'要有节拍，事情排得清楚才安心', w:{MEL:2,SYS:2,PRC:1} },
+      { t:'差不多就行，别被表绑住', w:{IMP:2,SYS:-2,MEL:-1} },
+      { t:'喜欢那种一段一段、起承转合的感觉', w:{MEL:2,EAS:2,SOLO:1} },
+      { t:'不在意，我常常忘记时间', w:{OUT:-2,MEL:-1,SOLO:1} } ] },
+
+  /* 41 对身体的感知 */
+  { q:'学东西时，你更信哪一种「懂」？',
+    opts:[
+      { t:'身体做出来了才算懂，光听没用', w:{PHY:2,IMP:1,PRC:1} },
+      { t:'能讲清原理才算懂', w:{SYS:2,PRC:2,PHY:-2} },
+      { t:'有感觉了才算懂，说不上来', w:{MEL:2,OUT:-1,EAS:1} },
+      { t:'能教别人了才算懂', w:{SOC:2,OUT:2,SYS:1} } ] },
+
+  /* 42 文化归属 */
+  { q:'看到一件很老的东西（一把旧椅子、一本旧书），你会？',
+    opts:[
+      { t:'想知道它从哪来、谁用过、什么年代', w:{EAS:2,SYS:1,PRC:1} },
+      { t:'觉得好看就够了，不用知道那么多', w:{BRI:2,IMP:1,EAS:-1} },
+      { t:'想摸一摸、坐一坐，用起来才有意思', w:{PHY:2,IMP:1} },
+      { t:'想着怎么把它改得更适合现在', w:{IMP:2,SYS:-1,PHY:1} } ] }
 ];
 /* 五组分类，仅用于结果页展示 */
 const MACROS = [
@@ -1901,88 +1986,98 @@ function drawShareCard(){
   g.fillStyle = 'rgba(246,241,231,.66)';
   g.font = '800 17px "Microsoft YaHei",sans-serif';
   g.textAlign = 'left';
-  g.fillText('✦ 器灵 · INSTRUMENT SPIRIT', M, 64);
+  g.fillText('✦ 乐灵 · INSTRUMENT SPIRIT', M, 64);
 
   g.textAlign = 'right';
   g.fillStyle = 'rgba(246,241,231,.5)';
   g.font = '700 15px monospace';
-  g.fillText('NO.' + String(INSTR.indexOf(t) + 1).padStart(2, '0'), W - M, 64);
+  g.fillText('NO.' + String(INSTR.indexOf(t) + 1).padStart(2, '0'), W - M, 60);
 
   // 乐器名
   g.textAlign = 'left';
   g.fillStyle = paper;
-  g.font = '900 62px "Microsoft YaHei",sans-serif';
-  g.fillText(t.n, M, 152);
+  g.font = '900 58px "Microsoft YaHei",sans-serif';
+  g.fillText(t.n, M, 140);
 
   g.fillStyle = 'rgba(246,241,231,.5)';
-  g.font = '800 18px sans-serif';
-  g.fillText(t.en, M, 184);
+  g.font = '800 17px sans-serif';
+  g.fillText(t.en, M, 170);
 
   g.fillStyle = '#D9BBA6';
-  g.font = '700 17px "Microsoft YaHei",sans-serif';
-  g.fillText((t.reg === 'c' ? '民族乐器' : '西洋乐器') + ' · ' + t.fam, M, 214);
+  g.font = '700 16px "Microsoft YaHei",sans-serif';
+  g.fillText((t.reg === 'c' ? '民族乐器' : '西洋乐器') + ' · ' + t.fam, M, 198);
 
-  // 图片：绘到画布（需要图片已加载）
-  drawImageToCanvas(g, t.img, M, 236, W - M * 2, 268, () => drawShareCard());
+  // 图片：4:3 完整比例，不压缩
+  const imgW = W - M * 2;
+  const imgH = Math.round(imgW * 3 / 4);   // 612 → 459
+  const imgY = 214;
+  drawImageToCanvas(g, t.img, M, imgY, imgW, imgH, () => drawShareCard());
+
+  const afterImg = imgY + imgH;            // 673
 
   // 引文
   g.fillStyle = 'rgba(246,241,231,.9)';
-  g.font = 'italic 22px "Microsoft YaHei",sans-serif';
-  g.fillText('「' + t.voice + '」', M, 556);
+  g.font = 'italic 21px "Microsoft YaHei",sans-serif';
+  g.fillText('「' + t.voice + '」', M, afterImg + 46);
 
   // 契合度
   g.fillStyle = 'rgba(246,241,231,.5)';
-  g.font = '700 17px "Microsoft YaHei",sans-serif';
-  g.fillText('灵魂契合度', M, 606);
+  g.font = '700 16px "Microsoft YaHei",sans-serif';
+  g.fillText('灵魂契合度', M, afterImg + 92);
 
   g.fillStyle = paper;
-  g.font = '900 68px "Microsoft YaHei",sans-serif';
-  g.fillText(RESULT.topPct + '%', M, 670);
+  g.font = '900 60px "Microsoft YaHei",sans-serif';
+  g.fillText(RESULT.topPct + '%', M, afterImg + 152);
 
   g.fillStyle = 'rgba(168,68,58,.9)';
-  g.font = '700 20px "Microsoft YaHei",sans-serif';
-  g.fillText('共鸣值 ' + RESULT.resonance + '%', M + 190, 656);
+  g.font = '700 19px "Microsoft YaHei",sans-serif';
+  g.fillText('共鸣值 ' + RESULT.resonance + '%', M + 172, afterImg + 140);
 
   // 三条最突出
   g.fillStyle = 'rgba(246,241,231,.5)';
-  g.font = '700 16px "Microsoft YaHei",sans-serif';
-  g.fillText('你最突出的三面', M, 714);
+  g.font = '700 15px "Microsoft YaHei",sans-serif';
+  g.fillText('你最突出的三面', M, afterImg + 194);
 
   g.fillStyle = paper;
-  g.font = '800 19px "Microsoft YaHei",sans-serif';
+  g.font = '800 18px "Microsoft YaHei",sans-serif';
   const strong = RESULT.strongDims.map(d => d.n).join(' · ');
-  g.fillText(strong, M, 744);
+  g.fillText(strong, M, afterImg + 222);
 
   // 其他候选
   g.fillStyle = 'rgba(246,241,231,.45)';
-  g.font = '700 15px "Microsoft YaHei",sans-serif';
-  g.fillText('也很接近你的', M, 792);
+  g.font = '700 14px "Microsoft YaHei",sans-serif';
+  g.fillText('也很接近你的', M, afterImg + 264);
 
-  g.font = '700 17px "Microsoft YaHei",sans-serif';
+  g.font = '700 16px "Microsoft YaHei",sans-serif';
   g.fillStyle = 'rgba(246,241,231,.8)';
   const others = RESULT.ranked.slice(1, 4).map(x => x.inst.n + ' ' + x.pct + '%').join('　');
-  g.fillText(others, M, 822);
+  g.fillText(others, M, afterImg + 290);
 
   // 页脚
   g.fillStyle = 'rgba(246,241,231,.35)';
-  g.font = '700 15px "Microsoft YaHei",sans-serif';
+  g.font = '700 14px "Microsoft YaHei",sans-serif';
   g.textAlign = 'center';
-  g.fillText('你适合学什么乐器 · 器灵测试', W / 2, H - 44);
+  g.fillText('你适合学什么乐器 · 乐灵测试', W / 2, H - 34);
   g.textAlign = 'left';
 }
 
 function drawImageToCanvas(g, src, x, y, w, h, onLoad){
   const img = new Image();
   img.onload = () => {
-    // 按图片比例决定区域：竖图窄一些、横图占满，避免大片留白
+    // 按图片真实比例计算区域，绝不压缩变形
     const aspect = img.width / img.height;
     let rw, rh;
-    if (aspect < 0.85){          // 竖图：限高，宽度自适应（放宽到 78% 画布宽）
+    if (aspect < 0.85){          // 竖图：限高，宽度自适应
       rh = h;
       rw = Math.min(w * 0.78, h * aspect);
     } else {                      // 方图/横图：占满宽
       rw = w;
-      rh = Math.min(h, w / aspect);
+      rh = w / aspect;
+      // 若按宽度撑开后超高，则改为限高、宽度自适应，保持比例
+      if (rh > h){
+        rh = h;
+        rw = h * aspect;
+      }
     }
     const rx = x + (w - rw) / 2;
     const ry = y + (h - rh) / 2;
@@ -2013,7 +2108,7 @@ function saveCard(){
   if (!cv) return;
   try {
     const a = document.createElement('a');
-    a.download = '器灵-' + RESULT.top.n + '.png';
+    a.download = '乐灵-' + RESULT.top.n + '.png';
     a.href = cv.toDataURL('image/png');
     a.click();
   } catch (e) {
