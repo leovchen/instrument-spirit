@@ -55,7 +55,12 @@ a{color:inherit;text-decoration:none}
 .home-hint{text-align:center;font-size:11.5px;color:var(--mute);margin-top:14px;letter-spacing:.04em}
 
 /* 乐器橱窗 */
-.inst-strip{margin:36px 0 0;overflow:hidden}
+.inst-strip{margin:36px 0 0;overflow:hidden;position:relative}
+/* 右侧渐隐遮罩：提示还有更多乐器（滚动到末尾时淡出） */
+.inst-strip::after{content:'';position:absolute;top:38px;right:0;width:56px;bottom:18px;
+  pointer-events:none;opacity:1;transition:opacity .25s ease;
+  background:linear-gradient(90deg,rgba(247,243,235,0),rgba(247,243,235,.96))}
+.inst-strip.at-end::after{opacity:0}
 .inst-strip-t{font-size:11.5px;font-weight:900;letter-spacing:.18em;color:var(--red);text-align:center;margin-bottom:14px}
 .strip-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .strip-head .inst-strip-t{margin-bottom:0;text-align:left}
@@ -66,9 +71,20 @@ a{color:inherit;text-decoration:none}
 .strip-swipe .sw-arrow.r{animation-name:swipeHintR}
 @keyframes swipeHintR{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(-3px);opacity:1}}
 .inst-row{display:flex;gap:12px;overflow-x:auto;padding:4px 0 14px;
-  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  cursor:grab}
+.inst-row.dragging{cursor:grabbing;scroll-snap-type:none}
+.inst-row.dragging .hi-card{pointer-events:none}
 .inst-row::-webkit-scrollbar{display:none}
-.hi-card{flex:0 0 108px;scroll-snap-align:start;cursor:pointer}
+/* 桌面端：悬停显示细滚动条，鼠标可拖拽 */
+@media (hover:hover) and (pointer:fine){
+  .inst-row{padding-bottom:18px}
+  .inst-row::-webkit-scrollbar{display:block;height:5px}
+  .inst-row::-webkit-scrollbar-track{background:rgba(27,42,65,.06);border-radius:99px}
+  .inst-row::-webkit-scrollbar-thumb{background:rgba(27,42,65,.22);border-radius:99px}
+  .inst-row::-webkit-scrollbar-thumb:hover{background:rgba(168,68,58,.5)}
+}
+.hi-card{flex:0 0 108px;scroll-snap-align:start;cursor:pointer;user-select:none}
 .hi-photo{height:96px;border-radius:11px;overflow:hidden;background:#223;border:1px solid var(--line)}
 .hi-photo img{width:100%;height:100%;object-fit:cover}
 .hi-name{font-size:12.5px;font-weight:800;text-align:center;margin-top:7px;color:var(--ink2)}
@@ -1436,6 +1452,76 @@ function renderStrip(){
   $$('#instRow .hi-card').forEach(card => {
     card.onclick = () => showPeek(card.dataset.k);
   });
+  bindStripDrag(row);
+}
+
+/* 桌面端横向浏览：鼠标拖拽 + 滚轮横向滚动（触屏设备自带横滑，不重复绑定） */
+function bindStripDrag(row){
+  if (!row || row.dataset.dragBound) return;
+  row.dataset.dragBound = '1';
+
+  let down = false, startX = 0, startLeft = 0, moved = 0, dragEndAt = 0;
+
+  row.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') return;      // 触屏交给原生滚动
+    if (e.button !== 0) return;
+    down = true; moved = 0;
+    startX = e.clientX; startLeft = row.scrollLeft;
+  });
+
+  row.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > moved) moved = Math.abs(dx);
+    // 超过阈值才进入拖拽态（避免轻微抖动把点击吃掉）
+    if (moved > 6){
+      row.classList.add('dragging');
+      row.scrollLeft = startLeft - dx;
+      e.preventDefault();
+    }
+  });
+
+  const endDrag = () => {
+    if (!down) return;
+    down = false;
+    row.classList.remove('dragging');
+    // 只有刚拖动完（60ms 内）的点击才算误触，之后正常点击不受影响
+    if (moved > 8) dragEndAt = Date.now();
+  };
+  row.addEventListener('pointerup', endDrag);
+  row.addEventListener('pointerleave', endDrag);
+  row.addEventListener('pointercancel', endDrag);
+
+  // 拖拽刚结束时拦截误触发的点击，避免滑动变成选中乐器
+  row.addEventListener('click', e => {
+    if (Date.now() - dragEndAt < 60){
+      e.stopPropagation(); e.preventDefault();
+      dragEndAt = 0;
+    }
+  }, true);
+
+  // 鼠标滚轮：竖向滚轮转成横向滚动
+  row.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // 触控板横向手势走原生
+    const max = row.scrollWidth - row.clientWidth;
+    if (max <= 0) return;
+    const atStart = row.scrollLeft <= 0 && e.deltaY < 0;
+    const atEnd = row.scrollLeft >= max - 1 && e.deltaY > 0;
+    if (atStart || atEnd) return;                          // 到头了让页面正常滚动
+    row.scrollLeft += e.deltaY;
+    e.preventDefault();
+  }, { passive: false });
+
+  // 右侧渐隐遮罩：滚动到末尾时隐藏
+  const strip = row.closest('.inst-strip');
+  if (strip){
+    const syncMask = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      strip.classList.toggle('at-end', row.scrollLeft >= max - 4);
+    };
+    row.addEventListener('scroll', syncMask, { passive: true });
+    syncMask();
+  }
 }
 
 function showPeek(k){
