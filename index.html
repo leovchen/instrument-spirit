@@ -177,6 +177,41 @@ a{color:inherit;text-decoration:none}
 #btnNext.submit.ready{background:var(--red)}
 .q-quit{display:block;width:100%;margin-top:16px;font-size:11.5px;color:var(--mute);text-align:center}
 
+/* ============ 结果过渡页 ============ */
+.xfer{position:fixed;inset:0;z-index:900;display:none;place-items:center;
+  background:radial-gradient(circle at 50% 34%,#20324C,#16243A 52%,#101A2A);
+  color:#F6F1E7;will-change:opacity}
+.xfer.on{display:grid}
+.xfer.show{animation:xfIn .26s ease both}
+.xfer.out{animation:xfOut .34s ease both;pointer-events:none}
+@keyframes xfIn{from{opacity:0}to{opacity:1}}
+@keyframes xfOut{from{opacity:1}to{opacity:0}}
+.xfer-in{text-align:center;padding:0 30px;max-width:420px}
+
+.xf-ring{position:relative;width:118px;height:118px;margin:0 auto 26px}
+.xf-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.xf-track{fill:none;stroke:rgba(246,241,231,.13);stroke-width:3}
+.xf-arc{fill:none;stroke:#C05A4C;stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:327;stroke-dashoffset:327;
+  transition:stroke-dashoffset .32s cubic-bezier(.22,.8,.3,1)}
+.xf-core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:29px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  line-height:1;white-space:nowrap}
+.xf-core span{color:#E8C9A8}
+.xf-core i{font-style:normal;font-size:12px;font-weight:800;color:rgba(246,241,231,.45);
+  margin-left:2px;position:relative;top:6px}
+
+.xf-t{font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1.5}
+.xf-s{font-size:12.5px;line-height:1.7;color:rgba(246,241,231,.52);margin-top:9px;
+  font-weight:700;letter-spacing:.02em;min-height:22px;transition:opacity .2s}
+
+.xf-bars{display:flex;gap:5px;justify-content:center;margin-top:24px}
+.xf-bars i{width:26px;height:3px;border-radius:2px;background:rgba(246,241,231,.14);overflow:hidden;position:relative}
+.xf-bars i::after{content:"";position:absolute;inset:0;border-radius:2px;
+  background:#C05A4C;transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.22,.8,.3,1)}
+.xf-bars i.on::after{transform:scaleX(1)}
+
 /* ============ 结果页 ============ */
 #p2{padding-bottom:60px}
 .res-wrap{max-width:600px;margin:0 auto;padding:0 22px}
@@ -532,6 +567,22 @@ a{color:inherit;text-decoration:none}
 <!-- 结果页 -->
 <div class="pg" id="p2">
   <div class="res-wrap" id="result"></div>
+</div>
+
+<!-- 结果过渡页：点「看结果」后立刻出现，等结果页真正画好再撤 -->
+<div class="xfer" id="xfer" aria-live="polite">
+  <div class="xfer-in">
+    <div class="xf-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="xf-track" cx="60" cy="60" r="52"></circle>
+        <circle class="xf-arc" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="xf-core"><span id="xfPct">0</span><i>%</i></div>
+    </div>
+    <div class="xf-t" id="xfTitle">正在比对你的音色</div>
+    <div class="xf-s" id="xfStep">校准十个维度…</div>
+    <div class="xf-bars"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
 </div>
 
 <script>
@@ -1639,19 +1690,119 @@ function warmUpResult(){
   } catch (e) { /* 热身失败不影响主流程 */ }
 }
 
-function finish(){
-  RESULT = computeResult(ANSWERS);
-  $('#result').innerHTML = renderResult(RESULT);
-  showPage('p2');
-  window.scrollTo(0, 0);
-  bindResultEvents();
-  // 分享卡离屏绘制要 100ms 以上，且用户此刻看的是结果页不是卡片。
-  // 挪到结果页画面出来之后再做，点击到看见结果这一段就不再等它。
+/* ---------- 结果过渡页 ----------
+   结果页首次合成在手机上要 500ms~4s（设备差异极大）。
+   与其让用户盯着一个没反应的按钮，不如立刻给出反馈：
+   过渡页当帧就出现，结果页画好之后淡出。快的时候 170ms 就撤，
+   慢的时候最多等到 6s（兜底），中间进度环一直走，不会显得卡死。 */
+const XF_STEPS = [
+  '校准十个维度…',
+  '量出你与 24 件乐器的距离…',
+  '计算音色共鸣度…',
+  '生成你的乐器画像…'
+];
+let xfTimer = null, xfStepTimer = null, xfDone = false, xfT0 = 0;
+
+function showXfer(){
+  const el = $('#xfer');
+  if (!el) return;
+  xfDone = false;
+  xfT0 = performance.now();
+  el.classList.remove('out');
+  el.classList.add('on', 'show');
+  setXferPct(0);
+
+  // 进度环：前 70% 用缓动逼近，剩下 30% 留给真正完成时补上
+  clearInterval(xfTimer);
+  xfTimer = setInterval(() => {
+    const dt = performance.now() - xfT0;
+    // 用时间常数做渐近，越接近 70 越慢，避免到顶后停住给人卡住的错觉
+    const p = 70 * (1 - Math.exp(-dt / 900));
+    setXferPct(Math.min(70, p));
+  }, 60);
+
+  // 文案分步推进
+  clearInterval(xfStepTimer);
+  let si = 0;
+  const setStep = () => {
+    const s = $('#xfStep');
+    if (!s) return;
+    s.style.opacity = '0';
+    setTimeout(() => { s.textContent = XF_STEPS[si]; s.style.opacity = '1'; }, 180);
+  };
+  setStep();
+  xfStepTimer = setInterval(() => {
+    si = Math.min(si + 1, XF_STEPS.length - 1);
+    setStep();
+  }, 900);
+
+  // 兜底：万一卡住也别让人无限等
+  setTimeout(() => { if (!xfDone) hideXfer(); }, 6000);
+}
+
+function setXferPct(v){
+  const n = Math.round(v);
+  const num = $('#xfPct');
+  if (num) num.textContent = n;
+  const arc = document.querySelector('.xf-arc');
+  if (arc) arc.style.strokeDashoffset = String(327 * (1 - n / 100));
+  const bars = document.querySelectorAll('.xf-bars i');
+  const lit = Math.round(n / 100 * bars.length);
+  bars.forEach((b, i) => b.classList.toggle('on', i < lit));
+}
+
+/* 立即彻底收尾过渡页（切回首页、重新开始等场景用） */
+function clearXfer(){
+  clearInterval(xfTimer); clearInterval(xfStepTimer);
+  xfDone = true;
+  const el = $('#xfer');
+  if (el) el.classList.remove('on', 'show', 'out');
+}
+
+function hideXfer(){
+  if (xfDone) return;
+  xfDone = true;
+  clearInterval(xfTimer); clearInterval(xfStepTimer);
+  const el = $('#xfer');
+  if (!el) return;
+  const elapsed = performance.now() - xfT0;
+  // 结果页一两百毫秒就好了的情况：别让进度条「慢慢补满」拖住节奏，
+  // 直接快速补到 100% 再淡出，整体控制在 300ms 内。
+  // 如果已经等了很久（真慢），补满动画反而给人「终于完了」的确认感，保留完整时长。
+  const quick = elapsed < 500;
+  setXferPct(100);
   setTimeout(() => {
-    try { drawShareCard(); } catch (e) {}
-  }, 80);
-  // 历史记录
-  saveHistory(RESULT);
+    el.classList.add('out');
+    setTimeout(() => {
+      el.classList.remove('on', 'show', 'out');
+    }, quick ? 200 : 340);
+  }, quick ? 90 : 180);
+}
+
+function finish(){
+  const t0 = performance.now();
+  showXfer();
+
+  // 让过渡页先真正画到屏幕上，再做结果页的重活，
+  // 否则两者挤在同一帧，过渡页等于没出现。
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    RESULT = computeResult(ANSWERS);
+    $('#result').innerHTML = renderResult(RESULT);
+    showPage('p2');
+    window.scrollTo(0, 0);
+    bindResultEvents();
+
+    // 等结果页这一帧画完再撤过渡页，避免中间闪一下空白
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      hideXfer();
+      // 分享卡离屏绘制要 100ms 以上，挪到结果页可见之后再做
+      setTimeout(() => {
+        try { drawShareCard(); } catch (e) {}
+      }, 120);
+    }));
+
+    saveHistory(RESULT);
+  }));
 }
 
 function renderResult(R){
@@ -1940,6 +2091,7 @@ function bindResultEvents(){
 function restart(){
   QIDX = 0;
   ANSWERS.fill(-1);
+  clearXfer();   // 万一过渡页还没撤干净（如过渡期间点了返回），强制收尾
   showPage('p0');
   window.scrollTo(0, 0);
 }
@@ -2309,6 +2461,7 @@ function renderHistory(){
   if (start) start.onclick = () => {
     QIDX = 0;
     ANSWERS.fill(-1);
+    clearXfer();
     renderQuestion();
     showPage('p1');
     window.scrollTo(0, 0);
@@ -2316,7 +2469,7 @@ function renderHistory(){
 
   const start2 = document.getElementById('btnStart2');
   if (start2) start2.onclick = () => {
-    QIDX = 0; ANSWERS.fill(-1); renderQuestion(); showPage('p1');
+    QIDX = 0; ANSWERS.fill(-1); clearXfer(); renderQuestion(); showPage('p1');
   };
 
   const prev = document.getElementById('btnPrev');
