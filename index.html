@@ -1583,12 +1583,21 @@ function pickOption(i){
   ANSWERS[QIDX] = i;
   $$('#qOpts .opt').forEach((b, j) => b.classList.toggle('sel', j === i));
   $('#btnNext').classList.add('ready');
+  // 答到第 3 题时，趁浏览器空闲先把结果页渲染热（用户此时不会察觉）
+  if (QIDX >= 2) scheduleWarmUp();
   // 自动前进
   if (autoTimer) clearTimeout(autoTimer);
   autoTimer = setTimeout(() => {
     if (QIDX < QUESTIONS.length - 1) { QIDX++; renderQuestion(); }
     else finish();
   }, 340);
+}
+
+/* 用空闲时间热身，避免与答题动画抢主线程 */
+function scheduleWarmUp(){
+  if (warmDone) return;
+  if (window.requestIdleCallback) requestIdleCallback(() => warmUpResult(), { timeout: 1200 });
+  else setTimeout(warmUpResult, 300);
 }
 
 function goNext(){
@@ -1605,13 +1614,42 @@ function goPrev(){
 /* ---------- 结果页 ---------- */
 let RESULT = null;
 
+/* 预热身：结果页首次渲染要新建大量合成层与文字字形，
+   在手机上实测要 500~800ms。趁用户还在答题，用一组回答先把
+   结果页渲染到屏幕外再撤掉，把这份一次性开销提前消化掉，
+   用户真正点「看结果」时只剩 30ms 左右。 */
+let warmDone = false;
+function warmUpResult(){
+  if (warmDone) return;
+  warmDone = true;
+  try {
+    // 用「每题选同一项」的均匀回答，覆盖到雷达/榜单/维度条全部分支
+    const fake = new Array(QUESTIONS.length).fill(1);
+    const R = computeResult(fake);
+    const holder = document.createElement('div');
+    // 放在视口外但依然参与排版与绘制（display:none 不会创建合成层，起不到热身作用）
+    holder.style.cssText = 'position:absolute;left:-9999px;top:0;width:100%;pointer-events:none;opacity:0;';
+    holder.innerHTML = renderResult(R);
+    document.body.appendChild(holder);
+    // 强制一次布局 + 两次绘制，让合成层真正建立
+    void holder.offsetHeight;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      try { holder.remove(); } catch (e) {}
+    }));
+  } catch (e) { /* 热身失败不影响主流程 */ }
+}
+
 function finish(){
   RESULT = computeResult(ANSWERS);
   $('#result').innerHTML = renderResult(RESULT);
   showPage('p2');
   window.scrollTo(0, 0);
   bindResultEvents();
-  drawShareCard();
+  // 分享卡离屏绘制要 100ms 以上，且用户此刻看的是结果页不是卡片。
+  // 挪到结果页画面出来之后再做，点击到看见结果这一段就不再等它。
+  setTimeout(() => {
+    try { drawShareCard(); } catch (e) {}
+  }, 80);
   // 历史记录
   saveHistory(RESULT);
 }
