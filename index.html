@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>乐灵 · 你适合学什么乐器</title>
-<meta name="description" content="30 道情境题，从 10 个维度为你的性格匹配 24 件乐器中的一件。中西乐器各半，附试听片段与入门指引。">
+<meta name="description" content="28 道情境题，从 10 个维度为你的性格匹配 24 件乐器中的一件。中西乐器各半，附试听片段与入门指引。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231B2A41'/%3E%3Cpath d='M40 70C40 60 44 54 52 50C60 46 64 40 64 32' stroke='%23F6F1E7' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='28' r='6' fill='%23A8443A'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -234,10 +234,12 @@ a{color:inherit;text-decoration:none}
 .rhs-label{font-size:10px;color:rgba(246,241,231,.42);font-weight:800;letter-spacing:.1em;margin-top:3px}
 .rh-voice{font-size:13px;line-height:1.75;color:rgba(246,241,231,.82);margin-top:12px;
   padding-left:11px;border-left:2px solid rgba(168,68,58,.65);font-style:italic}
-/* 图片：浅色容器 + 完整主体，按钮独立在容器外 */
-.rh-photo{margin-top:14px;border-radius:12px;overflow:hidden;position:relative;
-  background:#ECEAE3;height:200px;display:flex;align-items:center;justify-content:center}
-.rh-photo img{width:100%;height:200px;object-fit:contain;display:block;mix-blend-mode:multiply}
+/* 主图：纯白容器承载白底乐器图，圆角 + 内发光过渡，避免生硬方框 */
+.rh-photo{margin-top:14px;position:relative;height:300px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:16px;overflow:hidden;background:#FFFFFF;
+  box-shadow:0 18px 36px -22px rgba(0,0,0,.8)}
+.rh-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#FFFFFF}
 /* 试听按钮：放在图片下方的独立行 */
 .rh-audio{display:flex;align-items:center;gap:8px;margin-top:11px}
 .rh-play{display:inline-flex;align-items:center;gap:5px;
@@ -460,7 +462,7 @@ a{color:inherit;text-decoration:none}
   .home-wrap,.q-wrap,.res-wrap{max-width:760px}
   .hd-grid{grid-template-columns:repeat(2,1fr)}
   .rank-rest{grid-template-columns:repeat(3,1fr)}
-  .rh-photo img{max-height:440px}
+  .rh-photo{height:350px}
   .notice-card ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
   .notice-card li:nth-child(odd){border-bottom:1px dashed var(--line)}
   .notice-card li:last-child,.notice-card li:nth-last-child(2){border-bottom:none}
@@ -484,12 +486,12 @@ a{color:inherit;text-decoration:none}
       <p class="home-lead">
         每件乐器都有自己的脾气。<br>
         不是你挑它，是它认不认你。<br>
-        <span id="qWord">四十</span>道题，<b>找到那件与你同频的乐器</b>。
+        <span id="qWord">二十八</span>道题，<b>找到那件与你同频的乐器</b>。
       </p>
     </div>
 
     <div class="home-stats">
-      <div><b id="qCount">40</b><span>道情境题</span></div>
+      <div><b id="qCount">28</b><span>道情境题</span></div>
       <div><b id="instCount">24</b><span>件中西乐器</span></div>
       <div><b id="minutesCount">4</b><span>分钟完成</span></div>
     </div>
@@ -546,7 +548,7 @@ a{color:inherit;text-decoration:none}
   <div class="q-wrap">
     <div class="q-head">
       <div class="q-meta">
-        <span>第 <b id="qNow">01</b> / <span id="qTotal">30</span> 题</span>
+        <span>第 <b id="qNow">01</b> / <span id="qTotal">28</span> 题</span>
         <span id="qPct">0</span>
       </div>
       <div class="q-track"><i id="qBar"></i></div>
@@ -588,7 +590,7 @@ a{color:inherit;text-decoration:none}
 <script>
 /* ============================================================
    乐灵 · 你适合学什么乐器
-   数据层：10 维 + 24 件乐器画像 + 30 题
+   数据层：10 维 + 24 件乐器画像 + 28 题
    ============================================================ */
 
 const DIMS = [
@@ -646,7 +648,7 @@ const INSTR = [
     pdesc:'你天生带点舞台感，也懂得怎么把气氛递出去。比起独享，你更享受"我一起头，大家一起"的那种热。',
     mtag:'共情式表达',
     mdesc:'先感受对方要什么，再调整自己怎么说。你的强项不是讲清楚，是让人觉得被说中了。',
-    wik:{intro:'六弦弹拨乐器，最普及的随身乐器，能伴奏也能独奏。',origin:'前身可追到中世纪欧洲的琉特琴与摩尔人的乌德琴。19 世纪西班牙制琴家托雷斯确立现代尺寸与音梁结构，钢弦民谣吉他在 20 世纪美国随乡村与民谣音乐普及。',specs:[{k:'尺寸',v:'琴身长约 50 厘米，全琴约 100 厘米'}, {k:'重量',v:'1.5–2.5 公斤'}, {k:'音域',v:'六弦，E2–E6，约 3 个半八度'}, {k:'材质',v:'云杉或雪松面板、玫瑰木/桃花心木背侧板、乌木指板'}],struct:'六根弦从粗到细依次为 E-A-D-G-B-E。琴颈上有金属品丝划分半音，琴身内部有音梁支撑，面板下方的音孔把振动转为空气声。',method:'左手按弦在品格上方，指尖垂直下压，靠近品丝但不压上去。右手用拨片或手指拨弦，手腕放松。初学第一道坎是 F 和弦（要同时横按六根弦）。',level:2,month:'1–3 个月能弹唱简单歌曲，半年能完整伴奏'},
+    wik:{intro:'六弦弹拨乐器，最普及的随身乐器，能伴奏也能独奏。',origin:'前身可追到中世纪欧洲的琉特琴与摩尔人的乌德琴。19 世纪西班牙制琴家托雷斯确立现代尺寸与音梁结构，钢弦民谣吉他在 20 世纪美国随乡村与民谣音乐普及。',specs:[{k:'尺寸',v:'琴身长约 50 厘米，全琴约 100 厘米'}, {k:'重量',v:'1.5–2.5 公斤'}, {k:'音域',v:'六弦，E2–E6，跨 4 个八度'}, {k:'材质',v:'云杉或雪松面板、玫瑰木/桃花心木背侧板、乌木指板'}],struct:'六根弦从粗到细依次为 E-A-D-G-B-E。琴颈上有金属品丝划分半音，琴身内部有音梁支撑，面板下方的音孔把振动转为空气声。',method:'左手按弦在品格上方，指尖垂直下压，靠近品丝但不压上去。右手用拨片或手指拨弦，手腕放松。初学第一道坎是 F 和弦（要同时横按六根弦）。',level:2,month:'1–3 个月能弹唱简单歌曲，半年能完整伴奏'},
     watch:'别买三百块以下的"练习琴"，弦距高到能割手，八成会劝退你。' },
 
   { k:'violin', n:'小提琴', en:'VIOLIN', fam:'弓弦', reg:'w', icon:'🎻', hot:3,
@@ -1347,33 +1349,34 @@ const DIM_W = (function(){
   return w;
 })();
 
-/* 校准偏移：离线迭代求解的偏置表（用固定种子模拟随机作答，使 24 件命中率接近均匀）。
-   离线预存，运行时零开销；数值范围约 -8.5 ~ +4.5。 */
+/* 校准偏移：离线迭代求解的偏置表（固定种子 12000 随机样本训练，独立 12000 样本验证）。
+   让随机作答下 24 件乐器命中率接近均匀（验证首尾比 1.32 倍）。
+   注意：赢太多 → 增大 dist → 更难赢（方向不能反）。离线预存，运行时零开销。 */
 const CALIB = {
-  piano:0.19,
-  guitar:0.18,
-  violin:0.58,
-  drums:0.01,
-  sax:-0.11,
-  flute:-0.87,
-  cello:0.28,
-  ukulele:0.6,
-  bass:0.39,
-  clarinet:-0.3,
-  trumpet:0.2,
-  accordion:-0.27,
-  harp:0.16,
-  harmonica:-0.35,
-  oboe:-0.09,
-  marimba:-1.13,
-  guzheng:-0.25,
-  erhu:0.59,
-  suona:0.05,
-  guqin:0.37,
-  pipa:0.51,
-  xiao:-0.16,
-  sheng:-0.09,
-  yangqin:-0.51
+  piano:1.591,
+  guitar:-1.216,
+  violin:-10.072,
+  drums:0.087,
+  sax:1.212,
+  flute:3.867,
+  cello:1.2,
+  ukulele:-6.411,
+  bass:-2.004,
+  clarinet:3.085,
+  trumpet:-0.426,
+  accordion:1.932,
+  harp:-0.361,
+  harmonica:1.701,
+  oboe:1.602,
+  marimba:4.659,
+  guzheng:1.504,
+  erhu:-7.685,
+  suona:1.856,
+  guqin:-1.387,
+  pipa:-2.667,
+  xiao:1.456,
+  sheng:2.448,
+  yangqin:4.031
 };
 
 function matchAll(vec){
@@ -1490,6 +1493,10 @@ function renderHome(){
 /* 缩略图路径：inst-assets/img/x.webp → inst-assets/thumb/x.webp（体积约 1/7） */
 function thumbURL(img){
   return typeof img === 'string' ? img.replace('/img/', '/thumb/') : '';
+}
+/* 透明底路径：结果页主图用去背版本，浮在深色卡上不露白底方框 */
+function cutURL(img){
+  return typeof img === 'string' ? img.replace('/img/', '/cut/') : '';
 }
 
 function renderStrip(){
