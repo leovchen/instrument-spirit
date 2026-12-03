@@ -216,42 +216,44 @@ a{color:inherit;text-decoration:none}
 #p2{padding-bottom:60px}
 .res-wrap{max-width:600px;margin:0 auto;padding:0 22px}
 
-.res-hero{background:linear-gradient(165deg,#16243A,#1E2E48 56%,#131E30);
-  border-radius:20px;padding:24px 22px 22px;color:var(--paper);position:relative;overflow:hidden;
-  box-shadow:0 24px 50px -26px rgba(27,42,65,.85);margin-top:20px}
+.res-hero{background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;padding:24px 22px 22px;color:var(--ink);position:relative;overflow:hidden;
+  box-shadow:0 20px 44px -30px rgba(27,42,65,.28);margin-top:20px}
 .res-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 84% 10%,rgba(168,68,58,.26),transparent 46%)}
+  background:radial-gradient(circle at 86% 8%,rgba(168,68,58,.07),transparent 48%)}
 .rh-inner{position:relative;z-index:1}
-.rh-kicker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:rgba(246,241,231,.62)}
-.rh-region{font-size:11px;font-weight:800;letter-spacing:.1em;color:rgba(246,241,231,.5);margin-top:6px}
+.rh-kicker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--red)}
+.rh-region{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mute);margin-top:6px}
 .rh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:14px}
 .rh-text{min-width:0;flex:1}
-.rh-name{font-size:clamp(30px,8.6vw,42px);font-weight:900;line-height:1.12;letter-spacing:.02em}
-.rh-en{font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(246,241,231,.45);margin-top:4px}
+.rh-name{font-size:clamp(30px,8.6vw,42px);font-weight:900;line-height:1.12;letter-spacing:.02em;color:var(--ink)}
+.rh-en{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--mute);margin-top:4px}
 .rh-score{flex:0 0 auto;text-align:right;padding-top:2px}
-.rhs-num{font-size:clamp(28px,7.8vw,38px);font-weight:900;line-height:1;color:#E8C9A8}
+.rhs-num{font-size:clamp(28px,7.8vw,38px);font-weight:900;line-height:1;color:var(--red)}
 .rhs-num span{font-size:13px;margin-left:1px}
-.rhs-label{font-size:10px;color:rgba(246,241,231,.42);font-weight:800;letter-spacing:.1em;margin-top:3px}
-.rh-voice{font-size:13px;line-height:1.75;color:rgba(246,241,231,.82);margin-top:12px;
-  padding-left:11px;border-left:2px solid rgba(168,68,58,.65);font-style:italic}
-/* 主图：纯白容器承载白底乐器图，圆角 + 内发光过渡，避免生硬方框 */
+.rhs-label{font-size:10px;color:var(--mute);font-weight:800;letter-spacing:.1em;margin-top:3px}
+.rh-voice{font-size:13px;line-height:1.75;color:var(--ink2);margin-top:12px;
+  padding-left:11px;border-left:2px solid var(--red);font-style:italic}
+/* 主图：白底图直接置于白卡内，靠圆角与极淡描边界定边界 */
 .rh-photo{margin-top:14px;position:relative;height:300px;
   display:flex;align-items:center;justify-content:center;
-  border-radius:16px;overflow:hidden;background:#FFFFFF;
-  box-shadow:0 18px 36px -22px rgba(0,0,0,.8)}
-.rh-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#FFFFFF}
+  border-radius:14px;overflow:hidden;background:#FFFFFF;
+  box-shadow:inset 0 0 0 1px rgba(27,42,65,.07)}
+.rh-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#FFFFFF;
+  filter:brightness(1.045) contrast(1.015)}
 /* 试听按钮：放在图片下方的独立行 */
 .rh-audio{display:flex;align-items:center;gap:8px;margin-top:11px}
-.rh-play{display:inline-flex;align-items:center;gap:5px;
-  padding:8px 16px;border-radius:100px;background:rgba(246,241,231,.14);
-  border:1px solid rgba(246,241,231,.3);color:var(--paper);
+.rh-play{display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  padding:8px 16px;border-radius:100px;background:rgba(27,42,65,.055);
+  border:1px solid rgba(27,42,65,.16);color:var(--ink);
   font-size:11.5px;font-weight:800;white-space:nowrap;transition:background .15s}
-.rh-play:active{background:rgba(246,241,231,.24)}
+.rh-play:active{background:rgba(27,42,65,.12)}
 .rh-play.playing{background:var(--red);border-color:var(--red);color:#fff}
-.rh-audio-note{font-size:10.5px;color:rgba(246,241,231,.4);font-weight:700}
+.rh-audio-note{font-size:10.5px;color:var(--mute);font-weight:700}
 .rh-meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;
-  border-top:1px solid rgba(246,241,231,.13);font-size:11px;font-weight:800;
-  color:rgba(246,241,231,.52);letter-spacing:.04em}
+  border-top:1px solid var(--line);font-size:11px;font-weight:800;
+  color:var(--mute);letter-spacing:.04em}
 
 /* 通用区块 */
 .sec{margin-top:34px}
